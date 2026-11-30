@@ -18,6 +18,7 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
     - If I were to leave *this* component as it is now, should I modify my *previous* components to more closely follow this?
   - If I were to move those into the `UserInfoPresenter`, how do I guarantee they trigger a re-render when they're modified?
 - Should `UserInfoComponent` be decomposed into another class? It's kind of bloated rn.
+- I moved everything out of `UserInfoService` into `FollowService` because all the logic was related to following... Is that OK, or is that service now bloated/violating SRP?
 - Many of my presenters take a `navigate()` function that has the same signature as that returned by `useNavigate()`. How tf would I structure my code to be completely devoid of this? That is, how would I write page navigation in my presenters so that it would work with theoretically *any* front-end library/framework/API?
   - (Should I even worry about this?)
 - A lot of my presenters' view interfaces have identical function signatures for `displayInfoMessage()`, `displayErrorMessage()`, etc. that are also defined in `MessageActions`. This is code duplication. Is there a cleaner way to have these views use those function signatures, perhaps pulling them directly from `MessageActions` ?

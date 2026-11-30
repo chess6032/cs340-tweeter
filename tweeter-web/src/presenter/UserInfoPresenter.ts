@@ -1,5 +1,5 @@
-import { AuthToken, User } from "tweeter-shared";
-import { UserInfoService } from "../model.service/UserInfoService";
+import { AuthToken, Follow, User } from "tweeter-shared";
+import { FollowService } from "../model.service/FollowService";
 import { NavigateOptions, To } from "react-router-dom";
 
 export interface UserInfoView {
@@ -16,7 +16,7 @@ export interface UserInfoView {
 }
 
 export class UserInfoPresenter {
-  private service: UserInfoService = new UserInfoService();
+  private service: FollowService = new FollowService();
   private view: UserInfoView;
 
   public constructor(view: UserInfoView) {
