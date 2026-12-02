@@ -29,7 +29,7 @@ export class UserInfoPresenter {
     displayedUser: User,
   ) {
     try {
-      if (currentUser === displayedUser) {
+      if (displayedUser.equals(currentUser)) {
         this.view.setIsFollower(false);
       } else {
         this.view.setIsFollower(
