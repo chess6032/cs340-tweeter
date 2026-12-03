@@ -17,9 +17,9 @@ export class LoginPresenter extends AuthenticationPresenter {
       this.service.updateUserInfo(user, user, authToken, this.rememberMe);
 
       if (this.originalUrl != null) {
-        this.view.navigate(this.originalUrl);
+        this.view.navigateTo(this.originalUrl);
       } else {
-        this.view.navigate(`/feed/${user.alias}`);
+        this.view.navigateTo(`/feed/${user.alias}`);
       }
     } catch (error) {
       this.view.displayErrorMessage(

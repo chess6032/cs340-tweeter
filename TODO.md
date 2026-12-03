@@ -70,7 +70,7 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
   - [X] `AppNavbarView`
   - [ ] `UserInfoView`
   - [ ] `UserNavigationView`
-  - [ ] `AuthenticationView`
+  - [X] `AuthenticationView`
 
 
 ### Steps for converting to MVP

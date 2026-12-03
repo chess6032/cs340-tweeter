@@ -3,8 +3,7 @@ import { AuthenticationService } from "../../model.service/AuthenticationService
 
 export interface AuthenticationView {
   setIsLoading: (value: boolean) => void;
-  navigate: (to: To, options?: NavigateOptions) => void | Promise<void>; 
-  // ^ func signature for the func returned by React Router's useNavigate()
+  navigateTo: (path: string) => void;
   displayErrorMessage: (message: string) => void;
 }
 

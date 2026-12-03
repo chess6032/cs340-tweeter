@@ -28,7 +28,9 @@ const Login = (props: Props) => {
 
   const listener: AuthenticationView = {
     setIsLoading,
-    navigate,
+    navigateTo: (path: string) => {
+      navigate(path);
+    },
     displayErrorMessage
   }
 

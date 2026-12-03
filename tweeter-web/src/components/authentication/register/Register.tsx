@@ -21,7 +21,9 @@ const Register = () => {
 
   const listener: RegisterView = {
     setIsLoading,
-    navigate,
+    navigateTo: (path: string) => {
+      navigate(path);
+    },
     displayErrorMessage,
     setImageUrl
   }

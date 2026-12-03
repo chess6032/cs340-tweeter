@@ -32,7 +32,7 @@ export class RegisterPresenter extends AuthenticationPresenter {
       );
 
       this.service.updateUserInfo(user, user, authToken, this.rememberMe);
-      this.view.navigate(`/feed/${user.alias}`);
+      this.view.navigateTo(`/feed/${user.alias}`);
     } catch (error) {
       this.view.displayErrorMessage(
         `Failed to register user because of exception: ${error}`,
