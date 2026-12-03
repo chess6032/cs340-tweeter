@@ -13,7 +13,7 @@ const useUserNavigation = (featurePath: string) => {
   const { setDisplayedUser, } = useUserInfoActions();
 
   const listener: UserNavigationView = {
-    navigate,
+    navigateTo: (path: string) => { navigate(path); },
     displayErrorMessage,
     setDisplayedUser
   };

@@ -3,7 +3,7 @@ import UserService from "../model.service/UserService";
 import { NavigateOptions, To } from "react-router-dom";
 
 export interface UserNavigationView {
-  navigate: (to: To, options?: NavigateOptions) => void | Promise<void>; 
+  navigateTo: (path: string) => void; 
   displayErrorMessage: (message: string) => void;
   setDisplayedUser: (user: User) => void;
 }
@@ -46,7 +46,7 @@ export class UserNavigationPresenter {
       if (toUser) {
         if (!toUser.equals(displayedUser)) {
           this.view.setDisplayedUser(toUser);
-          this.view.navigate(`${this.featurePath}/${toUser.alias}`);
+          this.view.navigateTo(`${this.featurePath}/${toUser.alias}`);
         }
       }
     } catch (error) {
