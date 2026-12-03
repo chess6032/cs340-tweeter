@@ -1,6 +1,5 @@
 import { AuthToken, Follow, User } from "tweeter-shared";
 import { FollowService } from "../model.service/FollowService";
-import { NavigateOptions, To } from "react-router-dom";
 
 export interface UserInfoView {
   setIsFollower: (value: boolean) => void;

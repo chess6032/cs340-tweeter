@@ -1,4 +1,3 @@
-import { NavigateOptions, To } from "react-router-dom";
 import { AuthToken } from "tweeter-shared";
 import { AuthenticationService } from "../model.service/AuthenticationService";
 

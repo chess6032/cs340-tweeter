@@ -1,4 +1,3 @@
-import { NavigateOptions, To } from "react-router-dom";
 import { AuthenticationService } from "../../model.service/AuthenticationService";
 
 export interface AuthenticationView {

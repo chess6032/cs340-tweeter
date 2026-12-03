@@ -1,6 +1,5 @@
 import { AuthToken, User } from "tweeter-shared";
 import UserService from "../model.service/UserService";
-import { NavigateOptions, To } from "react-router-dom";
 
 export interface UserNavigationView {
   navigateTo: (path: string) => void; 
