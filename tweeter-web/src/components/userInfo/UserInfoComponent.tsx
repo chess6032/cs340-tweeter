@@ -25,7 +25,7 @@ const UserInfo = () => {
     setIsLoading,
     setDisplayedUser,
 
-    navigate,
+    navigateTo: (path: string) => { navigate(path); },
     displayErrorMessage,
     displayInfoMessage,
     deleteMessage

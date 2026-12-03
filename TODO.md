@@ -66,9 +66,9 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
 
 #### Other TODO
 
-- [ ] Replace `navigate()` functions in view with a wrapper or something so that the presenters are view library agnostic.
+- [X] Replace `navigate()` functions in view with a wrapper or something so that the presenters are view library agnostic.
   - [X] `AppNavbarView`
-  - [ ] `UserInfoView`
+  - [X] `UserInfoView`
   - [X] `UserNavigationView`
   - [X] `AuthenticationView`
 

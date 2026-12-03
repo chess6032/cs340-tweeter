@@ -9,7 +9,7 @@ export interface UserInfoView {
   setIsLoading: (value: boolean) => void;
   setDisplayedUser: (user: User) => void;
   
-  navigate: (to: To, options?: NavigateOptions) => void | Promise<void>;
+  navigateTo: (path: string) => void;
   displayErrorMessage: (message: string) => string;
   displayInfoMessage: (message: string, duration: number) => string;
   deleteMessage: (messageId: string) => void;
@@ -121,7 +121,7 @@ export class UserInfoPresenter {
   /** pathname: location.pathname */
   public switchToLoggedInUser(currentUser: User, pathname: string) {
     this.view.setDisplayedUser(currentUser);
-    this.view.navigate(`${this.getBaseUrl(pathname)}/${currentUser.alias}`);
+    this.view.navigateTo(`${this.getBaseUrl(pathname)}/${currentUser.alias}`);
   }
 
   public getBaseUrl(pathname: string): string {
