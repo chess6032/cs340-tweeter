@@ -29,7 +29,7 @@ export abstract class StatusItemPresenter {
     alias: string
   ): Promise<User | null> {
     // Future milestone: Replace with the result of calling server
-    return this.userService.getUser(authToken, alias);
+    return await this.userService.getUser(authToken, alias);
   }
 
   public reset() {

@@ -25,7 +25,7 @@ export class PostStatusPresenter {
     this.view = view;
   }
 
-  public async postStatus (
+  private async postStatus (
     authToken: AuthToken,
     newStatus: Status,
   ): Promise<void> {

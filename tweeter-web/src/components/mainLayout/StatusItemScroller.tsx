@@ -36,7 +36,7 @@ const StatusItemScroller = (props: Props) => {
     if (
       authToken &&
       displayedUserAliasParam &&
-      displayedUserAliasParam != displayedUser!.alias
+      displayedUserAliasParam !== displayedUser!.alias
     ) {
       presenterRef.current!.getUser(authToken!, displayedUserAliasParam!).then((toUser) => {
         if (toUser) {

@@ -20,7 +20,7 @@ export class UserNavigationPresenter {
     this.featurePath = featurePath;
   }
 
-  public async getUser (
+  private async getUser (
     authToken: AuthToken,
     alias: string
   ): Promise<User | null> {

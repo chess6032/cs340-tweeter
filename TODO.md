@@ -14,7 +14,7 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
 
 #### Passoff
 
-- [ ] Make sure presenters call `await` on service calls
+- [X] Make sure presenters call `await` on service calls
 - [ ] Move `updateUserInfo()` out of `AuthenticationService`
 
 #### Next steps/questions (answered)
