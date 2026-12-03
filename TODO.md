@@ -58,16 +58,15 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
   - [X] `PostStatus`
     - [X] `submitPost()` (maybe???)
     - [X] `postStatus()`
-  - [ ] `AppNavbar`
-    - [ ] `logout()`
-    - [ ] `logOut()`
+  - [X] `AppNavbar`
+    - [X] `logout()`
+    - [X] `logOut()`
   - [X] `Register`
     - [X] Image manipulation shih
 
 #### Other TODO
 
 - [ ] Replace `navigate()` functions in view with a wrapper or something so that the presenters are view library agnostic.
-- [ ] 
 
 
 ### Steps for converting to MVP
