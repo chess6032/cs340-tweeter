@@ -21,7 +21,6 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
 - FOR `Logout`: THE COMPONENT IS THE NAVBAR.
   - The logout function itself can be in the `UserService` (or something), and the Navbar presenter can call that.
 
-
 #### Next steps/questions
 
 - Should `UserInfoComponent` be *completely free* of any `useState()` or other React hooks?
@@ -64,7 +63,11 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
   - [X] `Register`
     - [X] Image manipulation shih
 
-Crossing my fingers I'll end up with 12 presenter classes... otherwise I'll have to ignore Douglas Adams advice and start panicking.
+#### Other TODO
+
+- [ ] Replace `navigate()` functions in view with a wrapper or something so that the presenters are view library agnostic.
+- [ ] 
+
 
 ### Steps for converting to MVP
 
