@@ -33,7 +33,7 @@ export class AppNavbarPresenter {
     }
   }
 
-  async logoutService (authToken: AuthToken): Promise<void> {
+  private async logoutService (authToken: AuthToken): Promise<void> {
     this.service.logout(authToken);
   }
 }
