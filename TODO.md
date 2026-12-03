@@ -11,6 +11,17 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
 
 ### TODO
 
+#### Answers
+
+- Instead of giving a million setters to a presenter, you can expose getters that the view uses at the point in time the setter is called.
+  - `UserInfoComponent` seems fine as is, though. As in, it's an alternate design *choice*, not a requirement.
+- The duplicated `MessageActions` signatures will be addressed in M2B. (maybe..?)
+- DO refactor to get rid of the Presenter to not use React's sepcific signature for `navigate()` knowledge.
+  - Make a wrapper inside the component, then use that wrapper in the `listener` object&mdash;instead of the bare `navigate()` function from React.
+- FOR `Logout`: THE COMPONENT IS THE NAVBAR.
+  - The logout function itself can be in the `UserService` (or something), and the Navbar presenter can call that.
+
+
 #### Next steps/questions
 
 - Should `UserInfoComponent` be *completely free* of any `useState()` or other React hooks?
@@ -47,8 +58,9 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
   - [X] `PostStatus`
     - [X] `submitPost()` (maybe???)
     - [X] `postStatus()`
-  - [ ] `Logout`
-    - This one was explicitly mentioned in the spec but I don't appear to have a Logout component/class...????
+  - [ ] `AppNavbar`
+    - [ ] `logout()`
+    - [ ] `logOut()`
   - [X] `Register`
     - [X] Image manipulation shih
 
