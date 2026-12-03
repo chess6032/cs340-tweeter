@@ -1,9 +1,16 @@
+import { User, AuthToken } from "tweeter-shared";
 import { AuthenticationService } from "../../model.service/AuthenticationService";
 
 export interface AuthenticationView {
   setIsLoading: (value: boolean) => void;
   navigateTo: (path: string) => void;
   displayErrorMessage: (message: string) => void;
+  updateUserInfo: (
+    currentUser: User,
+    displayedUser: User | null,
+    authToken: AuthToken,
+    remember: boolean
+  ) => void;
 }
 
 export class AuthenticationPresenter {

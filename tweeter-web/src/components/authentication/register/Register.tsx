@@ -6,6 +6,7 @@ import AuthenticationFormLayout from "../AuthenticationFormLayout";
 import AuthenticationFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
 import { RegisterPresenter, RegisterView } from "../../../presenter/authentication/RegisterPresenter";
+import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
 
 const Register = () => {
   const [firstName, setFirstName] = useState("");
@@ -18,6 +19,7 @@ const Register = () => {
 
   const navigate = useNavigate();
   const { displayErrorMessage } = useMessageActions();
+  const updateUserInfo = useUserInfoActions().updateUserInfo;
 
   const listener: RegisterView = {
     setIsLoading,
@@ -25,6 +27,8 @@ const Register = () => {
       navigate(path);
     },
     displayErrorMessage,
+    updateUserInfo,
+    
     setImageUrl
   }
 

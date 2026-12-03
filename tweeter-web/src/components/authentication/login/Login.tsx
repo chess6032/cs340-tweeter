@@ -7,6 +7,7 @@ import AuthenticationFields from "../AuthenticationFields";
 import { useMessageActions } from "../../toaster/MessageHooks";
 import { AuthenticationView } from "../../../presenter/authentication/AuthenticationPresenter";
 import { LoginPresenter } from "../../../presenter/authentication/LoginPresenter";
+import { useUserInfoActions } from "../../userInfo/UserInfoHooks";
 
 
 interface Props {
@@ -21,6 +22,7 @@ const Login = (props: Props) => {
 
   const navigate = useNavigate();
   const { displayErrorMessage } = useMessageActions();
+  const updateUserInfo = useUserInfoActions().updateUserInfo;
 
   const checkSubmitButtonStatus = (): boolean => {
     return !alias || !password;
@@ -31,7 +33,8 @@ const Login = (props: Props) => {
     navigateTo: (path: string) => {
       navigate(path);
     },
-    displayErrorMessage
+    displayErrorMessage,
+    updateUserInfo
   }
 
   

@@ -14,7 +14,7 @@ export class LoginPresenter extends AuthenticationPresenter {
 
       const [user, authToken] = await this.service.login(alias, password);
 
-      this.service.updateUserInfo(user, user, authToken, this.rememberMe);
+      this.view.updateUserInfo(user, user, authToken, this.rememberMe);
 
       if (this.originalUrl != null) {
         this.view.navigateTo(this.originalUrl);

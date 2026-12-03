@@ -31,7 +31,7 @@ export class RegisterPresenter extends AuthenticationPresenter {
         this.imageFileExtension
       );
 
-      this.service.updateUserInfo(user, user, authToken, this.rememberMe);
+      this.view.updateUserInfo(user, user, authToken, this.rememberMe);
       this.view.navigateTo(`/feed/${user.alias}`);
     } catch (error) {
       this.view.displayErrorMessage(
