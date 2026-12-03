@@ -18,7 +18,9 @@ const AppNavbar = () => {
   const listener: AppNavbarView = {
     clearUserInfo,
 
-    navigate,
+    navigateTo: (path: string) => {
+      navigate(path);
+    },
     displayErrorMessage,
     displayInfoMessage,
     deleteMessage

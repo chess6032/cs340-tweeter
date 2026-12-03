@@ -5,7 +5,7 @@ import { AuthenticationService } from "../model.service/AuthenticationService";
 export interface AppNavbarView {
   clearUserInfo: () => void;
 
-  navigate: (to: To, options?: NavigateOptions) => void | Promise<void>;
+  navigateTo: (path: string) => void;
   displayErrorMessage: (message: string) => string;
   displayInfoMessage: (message: string, duration: number) => string;
   deleteMessage: (messageId: string) => void;
@@ -27,7 +27,7 @@ export class AppNavbarPresenter {
 
       this.view.deleteMessage(loggingOutToastId);
       this.view.clearUserInfo();
-      this.view.navigate("/login");
+      this.view.navigateTo("/login");
     } catch (error) {
       this.view.displayErrorMessage(`Failed to log user out because of exception: ${error}`,);
     }
