@@ -11,17 +11,7 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
 
 ### TODO
 
-#### Answers
-
-- Instead of giving a million setters to a presenter, you can expose getters that the view uses at the point in time the setter is called.
-  - `UserInfoComponent` seems fine as is, though. As in, it's an alternate design *choice*, not a requirement.
-- The duplicated `MessageActions` signatures will be addressed in M2B. (maybe..?)
-- DO refactor to get rid of the Presenter to not use React's sepcific signature for `navigate()` knowledge.
-  - Make a wrapper inside the component, then use that wrapper in the `listener` object&mdash;instead of the bare `navigate()` function from React.
-- FOR `Logout`: THE COMPONENT IS THE NAVBAR.
-  - The logout function itself can be in the `UserService` (or something), and the Navbar presenter can call that.
-
-#### Next steps/questions
+#### Next steps/questions (answered)
 
 - Should `UserInfoComponent` be *completely free* of any `useState()` or other React hooks?
   - (Right now, the state variables *live* in the component, but are *exclusively updated* inside the presenter.)
@@ -32,6 +22,17 @@ Refactor **every functionality that contacts the server** to use MVP. In total, 
 - Many of my presenters take a `navigate()` function that has the same signature as that returned by `useNavigate()`. How tf would I structure my code to be completely devoid of this? That is, how would I write page navigation in my presenters so that it would work with theoretically *any* front-end library/framework/API?
   - (Should I even worry about this?)
 - A lot of my presenters' view interfaces have identical function signatures for `displayInfoMessage()`, `displayErrorMessage()`, etc. that are also defined in `MessageActions`. This is code duplication. Is there a cleaner way to have these views use those function signatures, perhaps pulling them directly from `MessageActions` ?
+
+
+##### Answers
+
+- Instead of giving a million setters to a presenter, you can expose getters that the view uses at the point in time the setter is called.
+  - `UserInfoComponent` seems fine as is, though. As in, it's an alternate design *choice*, not a requirement.
+- The duplicated `MessageActions` signatures will be addressed in M2B. (maybe..?)
+- DO refactor to get rid of the Presenter to not use React's sepcific signature for `navigate()` knowledge.
+  - Make a wrapper inside the component, then use that wrapper in the `listener` object&mdash;instead of the bare `navigate()` function from React.
+- FOR `Logout`: THE COMPONENT IS THE NAVBAR.
+  - The logout function itself can be in the `UserService` (or something), and the Navbar presenter can call that.
 
 #### Functionalities to refactor
 
