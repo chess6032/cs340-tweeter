@@ -1,19 +1,7 @@
 import { User, AuthToken, FakeData } from "tweeter-shared";
-import { useUserInfoActions } from "../components/userInfo/UserInfoHooks";
 import { Buffer } from "buffer";
 
 export class AuthenticationService {
-  // private _updateUserInfo = useUserInfoActions().updateUserInfo;
-
-  // public updateUserInfo(
-  //   currentUser: User,
-  //   displayedUser: User | null,
-  //   authToken: AuthToken,
-  //   remember: boolean
-  // ): void {
-  //   this._updateUserInfo(currentUser, displayedUser, authToken, remember);
-  // }
-
   public async login(
     alias: string,
     password: string
