@@ -28,7 +28,8 @@ export abstract class Presenter<V extends View> {
 
   protected async doFailureReportingOperation(
     operation: () => Promise<void>,
-    operationDescription: string
+    operationDescription: string,
+    postOperation: () => void = () => {}
   ) {
     // NOTE: all calls to this func should be awaited
     try {
@@ -37,6 +38,8 @@ export abstract class Presenter<V extends View> {
       this.view.displayErrorMessage(
         `Failed to ${operationDescription} because of exception: ${error}`,
       );
-    } // TODO: finally?
+    } finally {
+      postOperation();
+    }
   }
 }

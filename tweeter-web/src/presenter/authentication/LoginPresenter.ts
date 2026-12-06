@@ -9,24 +9,23 @@ export class LoginPresenter extends AuthenticationPresenter {
   }
 
   public async login(alias: string, password: string) {
-    try {
-      this.view.setIsLoading(true);
+    await this.doFailureReportingOperation(async () => {
+        this.view.setIsLoading(true);
 
-      const [user, authToken] = await this.service.login(alias, password);
+        const [user, authToken] = await this.service.login(alias, password);
 
-      this.view.updateUserInfo(user, user, authToken, this.rememberMe);
+        this.view.updateUserInfo(user, user, authToken, this.rememberMe);
 
-      if (this.originalUrl != null) {
-        this.view.navigateTo(this.originalUrl);
-      } else {
-        this.view.navigateTo(`/feed/${user.alias}`);
+        if (this.originalUrl != null) {
+          this.view.navigateTo(this.originalUrl);
+        } else {
+          this.view.navigateTo(`/feed/${user.alias}`);
+        }
+      },
+      "log user in",
+      () => {
+        this.view.setIsLoading(false);
       }
-    } catch (error) {
-      this.view.displayErrorMessage(
-        `Failed to log user in because of exception: ${error}`,
-      );
-    } finally {
-      this.view.setIsLoading(false);
-    }
+    );
   }
 }

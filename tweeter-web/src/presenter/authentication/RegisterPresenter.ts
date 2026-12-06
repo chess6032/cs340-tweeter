@@ -19,27 +19,26 @@ export class RegisterPresenter extends AuthenticationPresenter {
     alias: string,
     password: string
   ) {
-    try {
-      this.view.setIsLoading(true);
+    await this.doFailureReportingOperation(async () => {
+        this.view.setIsLoading(true);
 
-      const [user, authToken] = await this.service.register(
-        firstName,
-        lastName,
-        alias,
-        password,
-        this.imageBytes,
-        this.imageFileExtension
-      );
+        const [user, authToken] = await this.service.register(
+          firstName,
+          lastName,
+          alias,
+          password,
+          this.imageBytes,
+          this.imageFileExtension
+        );
 
-      this.view.updateUserInfo(user, user, authToken, this.rememberMe);
-      this.view.navigateTo(`/feed/${user.alias}`);
-    } catch (error) {
-      this.view.displayErrorMessage(
-        `Failed to register user because of exception: ${error}`,
-      );
-    } finally {
-      this.view.setIsLoading(false);
-    }
+        this.view.updateUserInfo(user, user, authToken, this.rememberMe);
+        this.view.navigateTo(`/feed/${user.alias}`);
+      },
+      "register user",
+      () => {
+        this.view.setIsLoading(false);
+      }
+    );
   }
 
   ////////////////// IMAGE LOGIC //////////////////

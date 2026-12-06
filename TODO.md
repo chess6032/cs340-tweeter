@@ -14,8 +14,8 @@
   - [X] `UserNavigationPresenter`
 - [ ] Refactor all operations that use the "try operation -> report exception when caught" structure to use `Presenter`'s `doFailureReportingOperation()` method.
   - NOTE: calls to this func must be `await`ed. 
-  - [ ] `LoginPresenter`: `login()`
-  - [ ] `RegisterPresenter`: `register()`
+  - [X] `LoginPresenter`: `login()`
+  - [X] `RegisterPresenter`: `register()`
   - [ ] `FeedPresenter`: `loadMoreItems()`
   - [ ] `StoryPresenter`: `loadMoreItems()`
   - [X] `FolloweePresenter`: `loadMoreItems()`
