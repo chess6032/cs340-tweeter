@@ -2,24 +2,19 @@
 
 import { AuthToken, User } from "tweeter-shared";
 import UserService from "../../model.service/UserService";
+import { Presenter, View } from "../Presenter";
 
-export interface UserItemView {
+export interface UserItemView extends View {
   addItems: (items: User[]) => void;
-  displayErrorMessage: (message: string) => void;
 }
 
-export abstract class UserItemPresenter {
-  private _view: UserItemView;
+export abstract class UserItemPresenter extends Presenter<UserItemView> {
   private userService: UserService = new UserService();
   private _hasMoreItems: boolean = true;
   private _lastItem: User | null = null;
 
   protected constructor(view: UserItemView) {
-    this._view = view;
-  }
-
-  protected get view() {
-    return this._view;
+    super(view);
   }
 
   public get hasMoreItems() {

@@ -6,14 +6,14 @@ export interface View {
   displayErrorMessage: (message: string) => void;
 }
 
-export abstract class Presenter {
-  private _view: View;
+export abstract class Presenter<V extends View> {
+  private _view: V;
 
-  protected constructor(view: View) {
+  protected constructor(view: V) {
     this._view = view;
   }
 
-  protected get view() {
+  protected get view(): V {
     return this._view;
   }
 
