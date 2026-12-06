@@ -24,6 +24,6 @@ export class AuthenticationPresenter extends Presenter<AuthenticationView> {
   public get rememberMe(): boolean { return this._rememberMe; }
   public set rememberMe(value: boolean) { this._rememberMe = value; }
 
-  protected get service()    { return this._service; }
+  protected get service() { return this._service; }
 
 }

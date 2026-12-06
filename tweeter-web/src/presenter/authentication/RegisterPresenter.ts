@@ -19,7 +19,8 @@ export class RegisterPresenter extends AuthenticationPresenter {
     alias: string,
     password: string
   ) {
-    await this.doFailureReportingOperation(async () => {
+    await this.doFailureReportingOperation(
+      async () => {
         this.view.setIsLoading(true);
 
         const [user, authToken] = await this.service.register(

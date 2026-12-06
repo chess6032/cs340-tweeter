@@ -9,7 +9,8 @@ export class LoginPresenter extends AuthenticationPresenter {
   }
 
   public async login(alias: string, password: string) {
-    await this.doFailureReportingOperation(async () => {
+    await this.doFailureReportingOperation(
+      async () => {
         this.view.setIsLoading(true);
 
         const [user, authToken] = await this.service.login(alias, password);

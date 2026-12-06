@@ -28,7 +28,8 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
   ) {
     var postingStatusToastId = "";
     
-    await this.doFailureReportingOperation(async () => {
+    await this.doFailureReportingOperation(
+      async () => {
         this.view.setIsLoading(true);
         postingStatusToastId = this.view.displayInfoMessage(
           "Posting status...",
