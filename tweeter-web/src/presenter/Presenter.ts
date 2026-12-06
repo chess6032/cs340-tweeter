@@ -11,6 +11,10 @@ export interface MessageView extends View {
   deleteMessage: (messageId: string) => void;
 }
 
+export interface NavigatorView extends View {
+  navigateTo: (path: string) => void;
+}
+
 export abstract class Presenter<V extends View> {
   private _view: V;
 

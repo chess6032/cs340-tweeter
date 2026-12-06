@@ -1,11 +1,9 @@
 import { AuthToken } from "tweeter-shared";
 import { AuthenticationService } from "../model.service/AuthenticationService";
-import { MessageView, Presenter } from "./Presenter";
+import { MessageView, NavigatorView, Presenter } from "./Presenter";
 
-export interface AppNavbarView extends MessageView {
+export interface AppNavbarView extends MessageView, NavigatorView {
   clearUserInfo: () => void;
-
-  navigateTo: (path: string) => void;
 }
 
 export class AppNavbarPresenter extends Presenter<AppNavbarView> {

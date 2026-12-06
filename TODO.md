@@ -4,7 +4,7 @@
 
 ### Step 1: Generics
 
-- [ ] Refactor presenters to extend `Presenter` base class, and their views to extend the `View` base interface.
+- [X] Refactor presenters to extend `Presenter` base class, and their views to extend the `View` base interface.
   - [X] `AuthenticationPresenter`
   - [X] `StatusItemPresenter`
   - [X] `UserItemPresenter`

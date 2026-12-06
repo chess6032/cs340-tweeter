@@ -1,10 +1,9 @@
 import { User, AuthToken } from "tweeter-shared";
 import { AuthenticationService } from "../../model.service/AuthenticationService";
-import { Presenter, View } from "../Presenter";
+import { NavigatorView, Presenter } from "../Presenter";
 
-export interface AuthenticationView extends View {
+export interface AuthenticationView extends NavigatorView {
   setIsLoading: (value: boolean) => void;
-  navigateTo: (path: string) => void;
   updateUserInfo: (
     currentUser: User,
     displayedUser: User | null,
