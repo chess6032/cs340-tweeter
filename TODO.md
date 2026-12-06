@@ -1,7 +1,36 @@
 # TODO
 
-## Milestone 2
+## Milestone 2B
 
+### Step 1: Generics
+
+- [ ] Refactor presenters to extend `Presenter` base class, and their views to extend the `View` base interface.
+  - [ ] `AuthenticationPresenter`
+  - [ ] `StatusItemPresenter`
+  - [X] `UserItemPresenter`
+  - [ ] `AppNavbarPresenter`
+  - [ ] `PostStatusPresenter`
+  - [ ] `UserInfoPresenter`
+  - [ ] `UserNavigationPresenter`
+- [ ] Refactor all operations that use the "try operation -> report exception when caught" structure to use `Presenter`'s `doFailureReportingOperation()` method.
+  - NOTE: calls to this func must be `await`ed. 
+  - [ ] `LoginPresenter`: `login()`
+  - [ ] `RegisterPresenter`: `register()`
+  - [ ] `FeedPresenter`: `loadMoreItems()`
+  - [ ] `StoryPresenter`: `loadMoreItems()`
+  - [X] `FolloweePresenter`: `loadMoreItems()`
+  - [ ] `FollowerPresenter`: `loadMoreItems()`
+  - [ ] `AppNavbarPresenter`: `logOut()`
+  - [ ] `PostStatusPresenter`: `submitPost()`
+  - [ ] `UserInfoPresenter`:
+    - [ ] `setIsFollowerStatus()`
+    - [ ] `setNumbFollowees()`
+    - [ ] `setNumbFollowers()`
+    - [ ] `followDisplayedUser()`
+    - [ ] `unfolloweDisplayedUser()`
+  - [ ] `UserNavigationPresenter`: `navigateToUser()`
+
+## Milestone 2A
 
 Refactor **every functionality that contacts the server** to use MVP. In total, there are **14** such functionalities: the 12 that use `FakeData`, and then `PostStatus` and `Logout` as well. View layer (React components/hooks) should only contain code that directly interacts with the user (display output/receiving input).
 
