@@ -5,13 +5,13 @@
 ### Step 1: Generics
 
 - [ ] Refactor presenters to extend `Presenter` base class, and their views to extend the `View` base interface.
-  - [ ] `AuthenticationPresenter`
-  - [ ] `StatusItemPresenter`
+  - [X] `AuthenticationPresenter`
+  - [X] `StatusItemPresenter`
   - [X] `UserItemPresenter`
-  - [ ] `AppNavbarPresenter`
-  - [ ] `PostStatusPresenter`
-  - [ ] `UserInfoPresenter`
-  - [ ] `UserNavigationPresenter`
+  - [X] `AppNavbarPresenter`
+  - [X] `PostStatusPresenter`
+  - [X] `UserInfoPresenter`
+  - [X] `UserNavigationPresenter`
 - [ ] Refactor all operations that use the "try operation -> report exception when caught" structure to use `Presenter`'s `doFailureReportingOperation()` method.
   - NOTE: calls to this func must be `await`ed. 
   - [ ] `LoginPresenter`: `login()`

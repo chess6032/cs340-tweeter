@@ -1,28 +1,17 @@
 import { AuthToken, Status, User } from "tweeter-shared";
 import { PostStatusService } from "../model.service/PostStatusService";
+import { MessageView, Presenter } from "./Presenter";
 
-export interface PostStatusView {
+export interface PostStatusView extends MessageView {
   setPost: (val: string) => void;
   setIsLoading: (val: boolean) => void;
-
-  displayInfoMessage: (
-      message: string,
-      duration: number,
-      bootstrapClasses?: string
-    ) => string;
-  displayErrorMessage: (
-      message: string,
-      bootstrapClasses?: string
-    ) => string;
-  deleteMessage: (messageId: string) => void;
 }
 
-export class PostStatusPresenter {
-  private view: PostStatusView;
+export class PostStatusPresenter extends Presenter<PostStatusView> {
   private service: PostStatusService = new PostStatusService();
 
   public constructor(view: PostStatusView) {
-    this.view = view;
+    super(view);
   }
 
   private async postStatus (

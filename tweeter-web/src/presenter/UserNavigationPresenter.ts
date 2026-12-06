@@ -1,22 +1,21 @@
 import { AuthToken, User } from "tweeter-shared";
 import UserService from "../model.service/UserService";
+import { Presenter, View } from "./Presenter";
 
-export interface UserNavigationView {
+export interface UserNavigationView extends View {
   navigateTo: (path: string) => void; 
-  displayErrorMessage: (message: string) => void;
   setDisplayedUser: (user: User) => void;
 }
 
-export class UserNavigationPresenter {
+export class UserNavigationPresenter extends Presenter<UserNavigationView> {
   private service = new UserService();
-  private view: UserNavigationView;
   private featurePath: string;
 
   public constructor(
     view: UserNavigationView,
     featurePath: string
   ) {
-    this.view = view;
+    super(view);
     this.featurePath = featurePath;
   }
 

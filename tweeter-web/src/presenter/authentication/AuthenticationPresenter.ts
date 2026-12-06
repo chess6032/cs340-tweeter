@@ -1,10 +1,10 @@
 import { User, AuthToken } from "tweeter-shared";
 import { AuthenticationService } from "../../model.service/AuthenticationService";
+import { Presenter, View } from "../Presenter";
 
-export interface AuthenticationView {
+export interface AuthenticationView extends View {
   setIsLoading: (value: boolean) => void;
   navigateTo: (path: string) => void;
-  displayErrorMessage: (message: string) => void;
   updateUserInfo: (
     currentUser: User,
     displayedUser: User | null,
@@ -13,21 +13,18 @@ export interface AuthenticationView {
   ) => void;
 }
 
-export class AuthenticationPresenter {
-  private _view: AuthenticationView;
+export class AuthenticationPresenter extends Presenter<AuthenticationView> {
   private _service: AuthenticationService = new AuthenticationService();
 
   private _rememberMe: boolean = false;
 
   protected constructor(view: AuthenticationView) {
-    this._view = view;
+    super(view);
   }
 
   public get rememberMe(): boolean { return this._rememberMe; }
-
   public set rememberMe(value: boolean) { this._rememberMe = value; }
 
-  protected get view()       { return this._view; }
   protected get service()    { return this._service; }
 
 }
