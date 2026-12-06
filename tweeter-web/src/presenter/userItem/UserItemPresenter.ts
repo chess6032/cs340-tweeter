@@ -2,36 +2,25 @@
 
 import { AuthToken, User } from "tweeter-shared";
 import UserService from "../../model.service/UserService";
-import { Presenter, View } from "../Presenter";
+import { PagedItemPresenter, PagedItemView } from "../PagedItemPresenter";
+import { Presenter } from "../Presenter";
 
-export interface UserItemView extends View {
-  addItems: (items: User[]) => void;
-}
+export type UserItemView = PagedItemView<User>; // (temporary ...?)
 
-export abstract class UserItemPresenter extends Presenter<UserItemView> {
+export abstract class UserItemPresenter extends Presenter<PagedItemView<User>> {
   private userService: UserService = new UserService();
   private _hasMoreItems: boolean = true;
   private _lastItem: User | null = null;
 
-  protected constructor(view: UserItemView) {
+  protected constructor(view: PagedItemView<User>) {
     super(view);
   }
 
-  public get hasMoreItems() {
-    return this._hasMoreItems;
-  }
-
-  protected set hasMoreItems(value: boolean) {
-    this._hasMoreItems = value;
-  }
-
-  protected get lastItem() {
-    return this._lastItem;
-  }
-
-  protected set lastItem(value: User | null) {
-    this._lastItem = value;
-  }
+  public get hasMoreItems() { return this._hasMoreItems; }
+  protected get lastItem()  { return this._lastItem;     }
+  
+  protected set hasMoreItems(value: boolean) { this._hasMoreItems = value; }
+  protected set lastItem(value: User | null) { this._lastItem = value;     }
 
   public reset() {
     this._lastItem = null;
@@ -42,9 +31,9 @@ export abstract class UserItemPresenter extends Presenter<UserItemView> {
     authToken: AuthToken,
     alias: string
   ): Promise<User | null> {
+    // Future milestone: Replace with the result of calling server
     return await this.userService.getUser(authToken, alias);
   }
 
   public abstract loadMoreItems(authToken: AuthToken, userAlias: string): void;
-
 }

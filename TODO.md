@@ -2,6 +2,10 @@
 
 ## Milestone 2B
 
+### Step 2: Paged Presenters
+
+*Following along with the video rn...*
+
 ### Step 1: Generics
 
 - [X] Refactor presenters to extend `Presenter` base class, and their views to extend the `View` base interface.
