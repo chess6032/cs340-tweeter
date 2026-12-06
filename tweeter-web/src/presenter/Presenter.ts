@@ -17,7 +17,7 @@ export abstract class Presenter<V extends View> {
     return this._view;
   }
 
-  protected async dofailureReportingOperation(
+  protected async doFailureReportingOperation(
     operation: () => Promise<void>,
     operationDescription: string
   ) {

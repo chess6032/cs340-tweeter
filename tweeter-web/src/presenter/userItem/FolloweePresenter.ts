@@ -14,7 +14,7 @@ export class FolloweePresenter extends UserItemPresenter {
   // NOTE: the code duplication between this and FollowerPresenter will be 
   // removed in M2B.
   public async loadMoreItems(authToken: AuthToken, userAlias: string) {
-    await this.dofailureReportingOperation(async () => {
+    await this.doFailureReportingOperation(async () => {
         const [newItems, hasMore] = await this.service.loadMoreFollowees(
           authToken,
           userAlias,
