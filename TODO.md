@@ -12,7 +12,7 @@
   - [X] `PostStatusPresenter`
   - [X] `UserInfoPresenter`
   - [X] `UserNavigationPresenter`
-- [ ] Refactor all operations that use the "try operation -> report exception when caught" structure to use `Presenter`'s `doFailureReportingOperation()` method.
+- [X] Refactor all operations that use the "try operation -> report exception when caught" structure to use `Presenter`'s `doFailureReportingOperation()` method.
   - NOTE: calls to this func must be `await`ed. 
   - [X] `LoginPresenter`: `login()`
   - [X] `RegisterPresenter`: `register()`
@@ -22,12 +22,12 @@
   - [X] `FollowerPresenter`: `loadMoreItems()`
   - [X] `AppNavbarPresenter`: `logOut()`
   - [X] `PostStatusPresenter`: `submitPost()`
-  - [ ] `UserInfoPresenter`:
-    - [ ] `setIsFollowerStatus()`
-    - [ ] `setNumbFollowees()`
-    - [ ] `setNumbFollowers()`
-    - [ ] `followDisplayedUser()`
-    - [ ] `unfolloweDisplayedUser()`
+  - [X] `UserInfoPresenter`:
+    - [X] `setIsFollowerStatus()`
+    - [X] `setNumbFollowees()`
+    - [X] `setNumbFollowers()`
+    - [X] `followDisplayedUser()`
+    - [X] `unfolloweDisplayedUser()`
   - [X] `UserNavigationPresenter`: `navigateToUser()`
 
 ## Milestone 2A
