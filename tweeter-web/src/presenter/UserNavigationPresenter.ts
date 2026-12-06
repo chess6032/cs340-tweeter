@@ -35,20 +35,16 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
     authToken: AuthToken,
     eventTarget: string
   ) {
-    try {
+    await this.doFailureReportingOperation(async () => {
       const alias = this.extractAlias(eventTarget);
 
       const toUser = await this.getUser(authToken, alias);
-
       if (toUser) {
         if (!toUser.equals(displayedUser)) {
           this.view.setDisplayedUser(toUser);
           this.view.navigateTo(`${this.featurePath}/${toUser.alias}`);
         }
       }
-    } catch (error) {
-      this.view.displayErrorMessage(`Failed to get user because of exception: ${error}`);
-    }
+    }, "get user");
   }
-  
 }

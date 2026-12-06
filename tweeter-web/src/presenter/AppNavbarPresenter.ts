@@ -15,16 +15,14 @@ export class AppNavbarPresenter extends Presenter<AppNavbarView> {
 
   public async logOut(authToken: AuthToken) {
     const loggingOutToastId = this.view.displayInfoMessage("Logging Out...", 0);
-
-    try {
+    
+    await this.doFailureReportingOperation(async () => {
       await this.logoutService(authToken);
 
       this.view.deleteMessage(loggingOutToastId);
       this.view.clearUserInfo();
       this.view.navigateTo("/login");
-    } catch (error) {
-      this.view.displayErrorMessage(`Failed to log user out because of exception: ${error}`,);
-    }
+    }, "log user out");
   }
 
   private async logoutService (authToken: AuthToken): Promise<void> {

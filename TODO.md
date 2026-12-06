@@ -16,19 +16,19 @@
   - NOTE: calls to this func must be `await`ed. 
   - [X] `LoginPresenter`: `login()`
   - [X] `RegisterPresenter`: `register()`
-  - [ ] `FeedPresenter`: `loadMoreItems()`
-  - [ ] `StoryPresenter`: `loadMoreItems()`
+  - [X] `FeedPresenter`: `loadMoreItems()`
+  - [X] `StoryPresenter`: `loadMoreItems()`
   - [X] `FolloweePresenter`: `loadMoreItems()`
-  - [ ] `FollowerPresenter`: `loadMoreItems()`
-  - [ ] `AppNavbarPresenter`: `logOut()`
-  - [ ] `PostStatusPresenter`: `submitPost()`
+  - [X] `FollowerPresenter`: `loadMoreItems()`
+  - [X] `AppNavbarPresenter`: `logOut()`
+  - [X] `PostStatusPresenter`: `submitPost()`
   - [ ] `UserInfoPresenter`:
     - [ ] `setIsFollowerStatus()`
     - [ ] `setNumbFollowees()`
     - [ ] `setNumbFollowers()`
     - [ ] `followDisplayedUser()`
     - [ ] `unfolloweDisplayedUser()`
-  - [ ] `UserNavigationPresenter`: `navigateToUser()`
+  - [X] `UserNavigationPresenter`: `navigateToUser()`
 
 ## Milestone 2A
 
