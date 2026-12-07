@@ -7,6 +7,20 @@
 - When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.
   - *Is this a bug?*
 
+### Step 4: Removing duplication in components
+
+*(There's another video on this. Come watch it after you finish step 3.)*
+
+### Step 3: Removing rest of duplication in presenters
+
+- [ ] Remove all duplication in the presenter layer.
+  - [ ] `Login` & `Register`: call method on service &rarr; `view.updateUserInfo()` &rarr; navigate somewhere. 
+    - TIP: use template method(?), similar to `doFailureReportingOperation()` (`doAuthenticationOperation()`).
+  - [ ] `UserInfoPresenter`:
+    - [ ] `followUser()` & `unfollowUser()`
+    - [ ] `setNumbFollowees()` & `setNumbFollowers()`
+  - [ ] others...? (I don't see any but maybe there is.)
+
 ### Step 2: Paged Presenters
 
 *Following along with the video rn...*
