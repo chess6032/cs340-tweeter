@@ -13,13 +13,6 @@ export class LoginPresenter extends AuthenticationPresenter<AuthenticationView> 
     return "log in";
   }
 
-  protected override async authenticateWithServer(alias: string, password: string): Promise<[User, AuthToken]> {
-    return await this.service.login(
-      alias,
-      password,
-    );
-  }
-
   protected override navigationAfterAuthentication(user: User): void {
     if (this.originalUrl != null) {
       this.view.navigateTo(this.originalUrl);
@@ -32,7 +25,12 @@ export class LoginPresenter extends AuthenticationPresenter<AuthenticationView> 
     alias: string,
     password: string
   ) {
-    await this.authenticateUser(alias, password);
+    await this.authenticateUser(async () => {
+      return await this.service.login(
+        alias, 
+        password,
+      )
+    });
   }
 
   // public async login(

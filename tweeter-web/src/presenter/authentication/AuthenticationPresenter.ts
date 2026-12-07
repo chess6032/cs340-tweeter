@@ -26,27 +26,18 @@ export abstract class AuthenticationPresenter<V extends AuthenticationView> exte
   protected get service() { return this._service; }
 
   protected abstract actionDescription(): string;
-
-  protected abstract authenticateWithServer(
-    alias: string,
-    password: string
-  ): Promise<[User, AuthToken]>;
-
+  
   protected abstract navigationAfterAuthentication(user: User): void;
 
-  public async authenticateUser(
-    alias: string,
-    password: string
+  protected async authenticateUser(
+    authenticate: () => Promise<[User, AuthToken]>
   ) {
     await this.doFailureReportingOperation(
       async () => {
         this.view.setIsLoading(true);
 
         // call service
-        const [user, authToken] = await this.authenticateWithServer(
-          alias, 
-          password,
-        );
+        const [user, authToken] = await authenticate();
 
         // update user info
         this.view.updateUserInfo(user, user, authToken, this.rememberMe);

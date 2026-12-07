@@ -11,13 +11,11 @@ export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
   private imageFileExtension: string = "";
 
   protected override actionDescription(): string {
-    throw new Error("Method not implemented.");
+    return "register";
   }
-  protected override authenticateWithServer(alias: string, password: string): Promise<[User, AuthToken]> {
-    throw new Error("Method not implemented.");
-  }
+
   protected override navigationAfterAuthentication(user: User): void {
-    throw new Error("Method not implemented.");
+    this.view.navigateTo(`/feed/${user.alias}`);
   }
 
   public async register(
@@ -26,11 +24,8 @@ export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
     alias: string,
     password: string
   ) {
-    await this.doFailureReportingOperation(
-      async () => {
-        this.view.setIsLoading(true);
-
-        const [user, authToken] = await this.service.register(
+    await this.authenticateUser(async () => {
+      return await this.service.register(
           firstName,
           lastName,
           alias,
@@ -38,16 +33,30 @@ export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
           this.imageBytes,
           this.imageFileExtension
         );
-
-        this.view.updateUserInfo(user, user, authToken, this.rememberMe);
-        this.view.navigateTo(`/feed/${user.alias}`);
-      },
-      "register user",
-      () => {
-        this.view.setIsLoading(false);
-      }
-    );
+    });
   }
+
+    // await this.doFailureReportingOperation(
+    //   async () => {
+    //     this.view.setIsLoading(true);
+
+    //     const [user, authToken] = await this.service.register(
+    //       firstName,
+    //       lastName,
+    //       alias,
+    //       password,
+    //       this.imageBytes,
+    //       this.imageFileExtension
+    //     );
+
+    //     this.view.updateUserInfo(user, user, authToken, this.rememberMe);
+    //     this.view.navigateTo(`/feed/${user.alias}`);
+    //   },
+    //   "register user",
+    //   () => {
+    //     this.view.setIsLoading(false);
+    //   }
+    // );
 
   ////////////////// IMAGE LOGIC //////////////////
   
