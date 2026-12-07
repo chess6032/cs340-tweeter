@@ -17,18 +17,6 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     super(view);
   }
 
-  private async setCount(
-    authToken: AuthToken,
-    displayedUser: User,
-    viewCountSetter: (value: number) => void,
-    serviceCountGetter: (authToken: AuthToken, user: User) => Promise<number>,
-    item: string
-  ) {
-    await this.doFailureReportingOperation(async () => {
-      viewCountSetter(await serviceCountGetter(authToken, displayedUser));
-    }, `get ${item} count`);
-  }
-
   public async setNumbFollowees(
     authToken: AuthToken,
     displayedUser: User,
@@ -52,40 +40,6 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
       this.view.setFollowerCount,
       this.service.getFollowerCount,
       "followers"
-    );
-  }
-
-  private async updateDisplayedUserFollowStatus(
-    displayedUser: User,
-    statusUpdater: () => Promise<[number, number]>,
-    newStatus: boolean,
-    actionDescription: string,
-  ) {
-    var followingUserToast: string = "";
-
-    await this.doFailureReportingOperation(
-      async () => {
-        this.view.setIsLoading(true);
-
-        followingUserToast = this.view.displayInfoMessage(
-          `${this.capitalizeFirstLetter(actionDescription)}ing ${displayedUser.name}...`,
-          0
-        );
-
-        // call service
-        const [followerCount, followeeCount] = await statusUpdater();
-
-        // update view
-        this.view.setIsFollower(newStatus);
-        this.view.setFollowerCount(followerCount);
-        this.view.setFolloweeCount(followeeCount);
-      },
-      `${actionDescription} user`,
-      () => {
-        this.view.deleteMessage(followingUserToast);
-        this.view.setIsLoading(false);
-      },
-      true
     );
   }
 
@@ -140,8 +94,53 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     return segments.length > 1 ? segments[0] : "/";
   };
 
+  private async setCount(
+    authToken: AuthToken,
+    displayedUser: User,
+    viewCountSetter: (value: number) => void,
+    serviceCountGetter: (authToken: AuthToken, user: User) => Promise<number>,
+    item: string
+  ) {
+    await this.doFailureReportingOperation(async () => {
+      viewCountSetter(await serviceCountGetter(authToken, displayedUser));
+    }, `get ${item} count`); // FIXME: should this say "get" or "set"?
+  }
+
+  private async updateDisplayedUserFollowStatus(
+    displayedUser: User,
+    statusUpdater: () => Promise<[number, number]>,
+    newStatus: boolean,
+    actionDescription: string,
+  ) {
+    var followingUserToast: string = "";
+
+    await this.doFailureReportingOperation(
+      async () => {
+        this.view.setIsLoading(true);
+
+        followingUserToast = this.view.displayInfoMessage(
+          `${this.capitalizeFirstLetter(actionDescription)}ing ${displayedUser.name}...`,
+          0
+        );
+
+        // call service
+        const [followerCount, followeeCount] = await statusUpdater();
+
+        // update view
+        this.view.setIsFollower(newStatus);
+        this.view.setFollowerCount(followerCount);
+        this.view.setFolloweeCount(followeeCount);
+      },
+      `${actionDescription} user`,
+      () => {
+        this.view.deleteMessage(followingUserToast);
+        this.view.setIsLoading(false);
+      },
+      true
+    );
+  }
+
   private capitalizeFirstLetter(str: string) {
     return str.charAt(0).toUpperCase() + str.slice(1);
   }
-
 }
