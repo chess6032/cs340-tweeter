@@ -11,7 +11,10 @@ export class FollowerPresenter extends UserItemPresenter {
     return "followers";
   }
 
-  protected override async fetchMoreItems(authToken: AuthToken, userAlias: string): Promise<[User[], boolean]> {
+  protected override async fetchMoreItems(
+    authToken: AuthToken, 
+    userAlias: string
+  ): Promise<[User[], boolean]> {
     return await this.service.loadMoreFollowers(
       authToken,
       userAlias,

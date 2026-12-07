@@ -1,6 +1,5 @@
 import { AuthToken, Status } from "tweeter-shared";
 import { StatusItemPresenter, StatusItemView } from "./StatusItemPresenter";
-import StatusService from "../../model.service/StatusService";
 import { PAGE_SIZE } from "../PagedItemPresenter";
 
 export class FeedPresenter extends StatusItemPresenter {
@@ -12,7 +11,10 @@ export class FeedPresenter extends StatusItemPresenter {
     return "feed items";
   }
 
-  protected override async fetchMoreItems(authToken: AuthToken, userAlias: string): Promise<[Status[], boolean]> {
+  protected override async fetchMoreItems(
+    authToken: AuthToken, 
+    userAlias: string
+  ): Promise<[Status[], boolean]> {
     return await this.service.loadMoreFeeds(
       authToken,
       userAlias,

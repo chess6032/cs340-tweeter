@@ -11,7 +11,10 @@ export class StoryPresenter extends StatusItemPresenter{
     return "story items";
   }
   
-  protected override async fetchMoreItems(authToken: AuthToken, userAlias: string): Promise<[Status[], boolean]> {
+  protected override async fetchMoreItems(
+    authToken: AuthToken, 
+    userAlias: string
+  ): Promise<[Status[], boolean]> {
     return await this.service.loadMoreStories(
       authToken,
       userAlias,

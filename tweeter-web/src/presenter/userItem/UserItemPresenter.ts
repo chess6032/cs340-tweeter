@@ -1,8 +1,8 @@
-import { AuthToken, User } from "tweeter-shared";
+import { User } from "tweeter-shared";
 import { PagedItemPresenter, PagedItemView } from "../PagedItemPresenter";
 import { FollowService } from "../../model.service/FollowService";
 
-export type UserItemView = PagedItemView<User>; // (temporary ...?)
+export type UserItemView = PagedItemView<User>;
 
 export abstract class UserItemPresenter extends PagedItemPresenter<User, FollowService> {
   protected override serviceFactory(): FollowService {

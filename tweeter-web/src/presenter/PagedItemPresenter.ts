@@ -36,7 +36,6 @@ export abstract class PagedItemPresenter<T, U extends Service> extends Presenter
     authToken: AuthToken,
     alias: string
   ): Promise<User | null> {
-    // Future milestone: Replace with the result of calling server
     return await this.userService.getUser(authToken, alias);
   }
 
@@ -45,11 +44,9 @@ export abstract class PagedItemPresenter<T, U extends Service> extends Presenter
     userAlias: string,
   ) {
     await this.doFailureReportingOperation(async () => {
-      const [newItems, hasMore] = await this.fetchMoreItems(      
+      const [newItems, hasMore] = await this.fetchMoreItems(
         authToken,
         userAlias,
-        // PAGE_SIZE,
-        // this.lastItem
       );
 
       this.hasMoreItems = hasMore;
