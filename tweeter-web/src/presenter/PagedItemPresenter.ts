@@ -14,7 +14,7 @@ export abstract class PagedItemPresenter<T, U extends Service> extends Presenter
   private _lastItem: T | null = null;
   
   private userService: UserService = new UserService();
-  private service: U = this.serviceFactory(); // ig you can't just say `service = new U();` :/
+  private _service: U = this.serviceFactory(); // ig you can't just say `service = new U();` :/
 
   protected constructor(view: PagedItemView<T>) {
     super(view);
@@ -22,6 +22,7 @@ export abstract class PagedItemPresenter<T, U extends Service> extends Presenter
 
   public get hasMoreItems() { return this._hasMoreItems; }
   protected get lastItem()  { return this._lastItem;     }
+  protected get service() {return this._service; }
   
   protected set hasMoreItems(value: boolean) { this._hasMoreItems = value; }
   protected set lastItem(value: T | null) { this._lastItem = value;     }

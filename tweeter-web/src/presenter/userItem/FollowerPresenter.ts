@@ -1,31 +1,22 @@
-import { AuthToken } from "tweeter-shared";
-import { FollowService } from "../../model.service/FollowService";
+import { AuthToken, User } from "tweeter-shared";
 import { UserItemPresenter, UserItemView } from "./UserItemPresenter";
+import { PAGE_SIZE } from "../PagedItemPresenter";
 
 export class FollowerPresenter extends UserItemPresenter {
-  private service: FollowService = new FollowService();
-
   public constructor(view: UserItemView) {
     super(view);
   }
 
-  // NOTE: the code duplication between this and FolloweePresenter will be 
-  // removed in M2B.
-  public async loadMoreItems(authToken: AuthToken, userAlias: string) {
-    await this.doFailureReportingOperation(async () => {
-      const [newItems, hasMore] = await this.service.loadMoreFollowers(
-        authToken,
-        userAlias,
-        PAGE_SIZE,
-        this.lastItem
-      );
-
-      this.hasMoreItems = hasMore;
-      this.lastItem = newItems.length > 0
-        ? newItems[newItems.length - 1]
-        : null;
-      this.view.addItems(newItems);
-    }, "load followers");
+  protected itemDescription(): string {
+    return "followers";
   }
 
+  protected override async fetchMoreItems(authToken: AuthToken, userAlias: string): Promise<[User[], boolean]> {
+    return await this.service.loadMoreFollowers(
+      authToken,
+      userAlias,
+      PAGE_SIZE,
+      this.lastItem
+    );
+  }
 }
