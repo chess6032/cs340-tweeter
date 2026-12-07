@@ -12,12 +12,11 @@ export interface AuthenticationView extends NavigatorView {
   ) => void;
 }
 
-export class AuthenticationPresenter extends Presenter<AuthenticationView> {
+export abstract class AuthenticationPresenter<V extends AuthenticationView> extends Presenter<AuthenticationView> {
   private _service: AuthenticationService = new AuthenticationService();
-
   private _rememberMe: boolean = false;
 
-  protected constructor(view: AuthenticationView) {
+  public constructor(view: V) {
     super(view);
   }
 
@@ -25,5 +24,41 @@ export class AuthenticationPresenter extends Presenter<AuthenticationView> {
   public set rememberMe(value: boolean) { this._rememberMe = value; }
 
   protected get service() { return this._service; }
+
+  protected abstract actionDescription(): string;
+
+  protected abstract authenticateWithServer(
+    alias: string,
+    password: string
+  ): Promise<[User, AuthToken]>;
+
+  protected abstract navigationAfterAuthentication(user: User): void;
+
+  public async authenticateUser(
+    alias: string,
+    password: string
+  ) {
+    await this.doFailureReportingOperation(
+      async () => {
+        this.view.setIsLoading(true);
+
+        // call service
+        const [user, authToken] = await this.authenticateWithServer(
+          alias, 
+          password,
+        );
+
+        // update user info
+        this.view.updateUserInfo(user, user, authToken, this.rememberMe);
+
+        // navigate
+        this.navigationAfterAuthentication(user);
+      },
+      `${this.actionDescription()} user`,
+      () => {
+        this.view.setIsLoading(false);
+      }
+    );
+  }
 
 }

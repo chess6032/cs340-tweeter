@@ -1,3 +1,4 @@
+import { User, AuthToken } from "tweeter-shared";
 import { AuthenticationPresenter, AuthenticationView } from "./AuthenticationPresenter";
 import { Buffer } from "buffer";
 
@@ -5,12 +6,18 @@ export interface RegisterView extends AuthenticationView {
   setImageUrl: (newUrl: string) => void;
 }
 
-export class RegisterPresenter extends AuthenticationPresenter {
+export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
   private imageBytes: Uint8Array = new Uint8Array();
   private imageFileExtension: string = "";
 
-  public constructor(view: RegisterView) {
-    super(view);
+  protected override actionDescription(): string {
+    throw new Error("Method not implemented.");
+  }
+  protected override authenticateWithServer(alias: string, password: string): Promise<[User, AuthToken]> {
+    throw new Error("Method not implemented.");
+  }
+  protected override navigationAfterAuthentication(user: User): void {
+    throw new Error("Method not implemented.");
   }
 
   public async register(
