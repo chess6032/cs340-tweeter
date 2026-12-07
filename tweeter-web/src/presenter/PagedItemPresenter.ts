@@ -16,7 +16,7 @@ export abstract class PagedItemPresenter<T, U extends Service> extends Presenter
   private userService: UserService = new UserService();
   private _service: U = this.serviceFactory(); // ig you can't just say `service = new U();` :/
 
-  protected constructor(view: PagedItemView<T>) {
+  public constructor(view: PagedItemView<T>) {
     super(view);
   }
 

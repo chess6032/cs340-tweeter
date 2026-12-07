@@ -1,13 +1,9 @@
 import { AuthToken, Status } from "tweeter-shared";
-import { StatusItemPresenter, StatusItemView } from "./StatusItemPresenter";
+import { StatusItemPresenter } from "./StatusItemPresenter";
 import { PAGE_SIZE } from "../PagedItemPresenter";
 
 export class FeedPresenter extends StatusItemPresenter {
-  public constructor(view: StatusItemView) {
-    super(view);
-  }
-
-  protected itemDescription(): string {
+  protected override itemDescription(): string {
     return "feed items";
   }
 

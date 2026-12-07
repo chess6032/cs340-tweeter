@@ -1,16 +1,12 @@
 import { AuthToken, Status } from "tweeter-shared";
-import { StatusItemPresenter, StatusItemView } from "./StatusItemPresenter";
+import { StatusItemPresenter } from "./StatusItemPresenter";
 import { PAGE_SIZE } from "../PagedItemPresenter";
 
 export class StoryPresenter extends StatusItemPresenter{
-  public constructor(view: StatusItemView) {
-    super(view);
-  }
-
-  protected itemDescription(): string {
+  protected override itemDescription(): string {
     return "story items";
   }
-  
+
   protected override async fetchMoreItems(
     authToken: AuthToken, 
     userAlias: string
