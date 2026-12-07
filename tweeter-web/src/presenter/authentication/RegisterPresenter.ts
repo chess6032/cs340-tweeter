@@ -1,4 +1,4 @@
-import { User, AuthToken } from "tweeter-shared";
+import { User } from "tweeter-shared";
 import { AuthenticationPresenter, AuthenticationView } from "./AuthenticationPresenter";
 import { Buffer } from "buffer";
 
@@ -14,7 +14,7 @@ export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
     return "register";
   }
 
-  protected override navigationAfterAuthentication(user: User): void {
+  protected override postAuthenticationNavigateTo(user: User): void {
     this.view.navigateTo(`/feed/${user.alias}`);
   }
 
@@ -24,7 +24,7 @@ export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
     alias: string,
     password: string
   ) {
-    await this.authenticateUser(async () => {
+    await this.doAuthenticationOperation(async () => {
       return await this.service.register(
           firstName,
           lastName,
@@ -35,28 +35,6 @@ export class RegisterPresenter extends AuthenticationPresenter<RegisterView> {
         );
     });
   }
-
-    // await this.doFailureReportingOperation(
-    //   async () => {
-    //     this.view.setIsLoading(true);
-
-    //     const [user, authToken] = await this.service.register(
-    //       firstName,
-    //       lastName,
-    //       alias,
-    //       password,
-    //       this.imageBytes,
-    //       this.imageFileExtension
-    //     );
-
-    //     this.view.updateUserInfo(user, user, authToken, this.rememberMe);
-    //     this.view.navigateTo(`/feed/${user.alias}`);
-    //   },
-    //   "register user",
-    //   () => {
-    //     this.view.setIsLoading(false);
-    //   }
-    // );
 
   ////////////////// IMAGE LOGIC //////////////////
   

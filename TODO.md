@@ -13,8 +13,8 @@
 
 ### Step 3: Removing rest of duplication in presenters
 
-- [ ] Remove all duplication in the presenter layer.
-  - [ ] `Login` & `Register`: call method on service &rarr; `view.updateUserInfo()` &rarr; navigate somewhere. 
+- [X] Remove all duplication in the presenter layer.
+  - [X] `Login` & `Register`: call method on service &rarr; `view.updateUserInfo()` &rarr; navigate somewhere. 
     - TIP: use template method(?), similar to `doFailureReportingOperation()` (`doAuthenticationOperation()`).
   - [ ] `UserInfoPresenter`:
     - [ ] `followUser()` & `unfollowUser()`

@@ -26,10 +26,10 @@ export abstract class AuthenticationPresenter<V extends AuthenticationView> exte
   protected get service() { return this._service; }
 
   protected abstract actionDescription(): string;
-  
-  protected abstract navigationAfterAuthentication(user: User): void;
 
-  protected async authenticateUser(
+  protected abstract postAuthenticationNavigateTo(user: User): void;
+
+  protected async doAuthenticationOperation(
     authenticate: () => Promise<[User, AuthToken]>
   ) {
     await this.doFailureReportingOperation(
@@ -43,7 +43,7 @@ export abstract class AuthenticationPresenter<V extends AuthenticationView> exte
         this.view.updateUserInfo(user, user, authToken, this.rememberMe);
 
         // navigate
-        this.navigationAfterAuthentication(user);
+        this.postAuthenticationNavigateTo(user);
       },
       `${this.actionDescription()} user`,
       () => {
