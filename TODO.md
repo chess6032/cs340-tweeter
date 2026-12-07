@@ -16,8 +16,8 @@
 - [X] Remove all duplication in the presenter layer.
   - [X] `Login` & `Register`: call method on service &rarr; `view.updateUserInfo()` &rarr; navigate somewhere. 
     - TIP: use template method(?), similar to `doFailureReportingOperation()` (`doAuthenticationOperation()`).
-  - [ ] `UserInfoPresenter`:
-    - [ ] `followUser()` & `unfollowUser()`
+  - [X] `UserInfoPresenter`:
+    - [X] `followUser()` & `unfollowUser()`
     - [X] `setNumbFollowees()` & `setNumbFollowers()`
   - [ ] others...? (I don't see any but maybe there is.)
 
