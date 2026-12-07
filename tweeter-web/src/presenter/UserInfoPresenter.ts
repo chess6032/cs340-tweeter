@@ -28,6 +28,47 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
       viewCountSetter(await serviceCountGetter(authToken, displayedUser));
     }, `get ${item} count`);
   }
+  
+  private capitalizeFirstLetter(str: string) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  private async updateDisplayedUserFollowStatus(
+    authToken: AuthToken,
+    displayedUser: User,
+    statusUpdater: (authToken: AuthToken, user: User) => Promise<[number, number]>,
+    actionDescription: string,
+  ) {
+    var followingUserToast: string = "";
+
+    await this.doFailureReportingOperation(
+      async () => {
+        this.view.setIsLoading(true);
+
+        followingUserToast = this.view.displayInfoMessage(
+          `${this.capitalizeFirstLetter(actionDescription)}ing ${displayedUser.name}...`,
+          0
+        );
+
+        // call service
+        const [followerCount, followeeCount] = await statusUpdater(
+          authToken!,
+          displayedUser!,
+        );
+
+        // update view
+        this.view.setIsFollower(true);
+        this.view.setFollowerCount(followerCount);
+        this.view.setFolloweeCount(followeeCount);
+      },
+      `${actionDescription} user`,
+      () => {
+        this.view.deleteMessage(followingUserToast);
+        this.view.setIsLoading(false);
+      }
+    );
+  }
+
 
   public async setIsFollowerStatus(
     authToken: AuthToken,
@@ -83,59 +124,76 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     authToken: AuthToken,
     displayedUser: User
   ) {
-    var followingUserToast: string = "";
-
-    await this.doFailureReportingOperation(
-      async () => {
-        this.view.setIsLoading(true);
-        followingUserToast = this.view.displayInfoMessage(
-          `Following ${displayedUser.name}...`,
-          0
-        );
-
-        const [followerCount, followeeCount] = await this.service.follow(
-          authToken!,
-          displayedUser!,
-        );
-
-        this.view.setIsFollower(true);
-        this.view.setFollowerCount(followerCount);
-        this.view.setFolloweeCount(followeeCount);
-      },
-      "follow user",
-      () => {
-        this.view.deleteMessage(followingUserToast);
-        this.view.setIsLoading(false);
-      }
+    await this.updateDisplayedUserFollowStatus(
+      authToken,
+      displayedUser,
+      this.service.follow,
+      "follow"
     );
+
+    // var followingUserToast: string = "";
+
+    // await this.doFailureReportingOperation(
+    //   async () => {
+    //     this.view.setIsLoading(true);
+    //     followingUserToast = this.view.displayInfoMessage(
+    //       `Following ${displayedUser.name}...`,
+    //       0
+    //     );
+
+    //     const [followerCount, followeeCount] = await this.service.follow(
+    //       authToken!,
+    //       displayedUser!,
+    //     );
+
+    //     this.view.setIsFollower(true);
+    //     this.view.setFollowerCount(followerCount);
+    //     this.view.setFolloweeCount(followeeCount);
+    //   },
+    //   "follow user",
+    //   () => {
+    //     this.view.deleteMessage(followingUserToast);
+    //     this.view.setIsLoading(false);
+    //   }
+    // );
   }
 
-  public async unfollowDisplayedUser(authToken: AuthToken, displayedUser: User) {
-    var unfollowingUserToast = "";
-
-    await this.doFailureReportingOperation(
-      async () => {
-        this.view.setIsLoading(true);
-        unfollowingUserToast = this.view.displayInfoMessage(
-          `Unfollowing ${displayedUser!.name}...`,
-          0,
-        );
-
-        const [followerCount, followeeCount] = await this.service.unfollow(
-          authToken!,
-          displayedUser!,
-        );
-
-        this.view.setIsFollower(false);
-        this.view.setFollowerCount(followerCount);
-        this.view.setFolloweeCount(followeeCount);
-      },
-      "unfollow user",
-      () => {
-        this.view.deleteMessage(unfollowingUserToast);
-        this.view.setIsLoading(false);
-      }
+  public async unfollowDisplayedUser(
+    authToken: AuthToken,
+    displayedUser: User
+  ) {
+    await this.updateDisplayedUserFollowStatus(
+      authToken,
+      displayedUser,
+      this.service.unfollow,
+      "unfollow"
     );
+
+    // var unfollowingUserToast = "";
+
+    // await this.doFailureReportingOperation(
+    //   async () => {
+    //     this.view.setIsLoading(true);
+    //     unfollowingUserToast = this.view.displayInfoMessage(
+    //       `Unfollowing ${displayedUser!.name}...`,
+    //       0,
+    //     );
+
+    //     const [followerCount, followeeCount] = await this.service.unfollow(
+    //       authToken!,
+    //       displayedUser!,
+    //     );
+
+    //     this.view.setIsFollower(false);
+    //     this.view.setFollowerCount(followerCount);
+    //     this.view.setFolloweeCount(followeeCount);
+    //   },
+    //   "unfollow user",
+    //   () => {
+    //     this.view.deleteMessage(unfollowingUserToast);
+    //     this.view.setIsLoading(false);
+    //   }
+    // );
   }
 
   /** pathname: location.pathname */

@@ -60,6 +60,14 @@ export class FollowService implements Service {
 
     // FUTURE MILESTONE: Call the server
 
+    // (TEMPORARY (FOR DEBUGGING))
+    if (authToken === undefined) {
+      throw new Error("ohhh sheeet");
+    }
+    if (userToFollow === undefined) {
+      throw new Error("ohhh faaauck");
+    }
+
     const followerCount = await this.getFollowerCount(authToken, userToFollow);
     const followeeCount = await this.getFolloweeCount(authToken, userToFollow);
 
@@ -74,6 +82,14 @@ export class FollowService implements Service {
     await new Promise((f) => setTimeout(f, 2000));
 
     // FUTURE MILESTONE: Call the server
+
+    // (TEMPORARY (FOR DEBUGGING))
+    if (authToken === undefined) {
+      throw new Error("aww sheeet");
+    }
+    if (userToUnfollow === undefined) {
+      throw new Error("aww faaauck");
+    }
 
     const followerCount = await this.getFollowerCount(authToken, userToUnfollow);
     const followeeCount = await this.getFolloweeCount(authToken, userToUnfollow);
