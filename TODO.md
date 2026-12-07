@@ -19,7 +19,13 @@
   - [X] `UserInfoPresenter`:
     - [X] `followUser()` & `unfollowUser()`
     - [X] `setNumbFollowees()` & `setNumbFollowers()`
-  - [ ] others...? (I don't see any but maybe there is.)
+  - [X] ~~`PagedItemPresenter` & `UserNavigationPresenter`: `getUser()`~~
+    - ~~After looking at it, leaving them as they are rn is definsible:~~
+      - ~~One is `private` and the other is `public`. One is a helper, the other is exposing a service method to its view.~~
+      - ~~Fixing this with inheritance doesn't make sense: Since one is private and the other is public, the `getUser()` is not evidence of an "is an" relationship.~~
+      - ~~Using composition doesn't make sense: Each class would still need a `getUser()` wrapper. So any changes to `UserService.getUser()` would still trickle down to these two presenters anyway.~~
+      - ~~TL;DR: while technically duplicate code, any methods to try to remove it would not remove complexity.~~
+    - Actually, looking at it once more, it's clear that `getUser()` just doesn't really need to exist as a separate function in `UserNavigationPresenter`.
 
 ### Step 2: Paged Presenters
 

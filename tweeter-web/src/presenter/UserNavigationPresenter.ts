@@ -18,12 +18,12 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
     this.featurePath = featurePath;
   }
 
-  private async getUser (
-    authToken: AuthToken,
-    alias: string
-  ): Promise<User | null> {
-    return this.service.getUser(authToken, alias);
-  }
+  // private async getUser (
+  //   authToken: AuthToken,
+  //   alias: string
+  // ): Promise<User | null> {
+  //   return this.service.getUser(authToken, alias);
+  // }
 
   public extractAlias (value: string): string {
     const index = value.indexOf("@");
@@ -38,7 +38,7 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
     await this.doFailureReportingOperation(async () => {
       const alias = this.extractAlias(eventTarget);
 
-      const toUser = await this.getUser(authToken, alias);
+      const toUser = await this.service.getUser(authToken, alias);
       if (toUser) {
         if (!toUser.equals(displayedUser)) {
           this.view.setDisplayedUser(toUser);
