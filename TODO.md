@@ -2,9 +2,16 @@
 
 ## Milestone 2B
 
+### BUGS
+
+- When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.
+  - *Is this a bug?*
+
 ### Step 2: Paged Presenters
 
 *Following along with the video rn...*
+
+*Finished following along the video. There's nothing more lol.*
 
 ### Step 1: Generics
 
