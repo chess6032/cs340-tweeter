@@ -1,6 +1,7 @@
 import { AuthToken, User, FakeData } from "tweeter-shared";
+import { Service } from "./Service";
 
-export class FollowService {
+export class FollowService implements Service {
   // NOTE: some code duplication exists between loadMoreFollowees()
   // and loadMoreFollowers(), but that's only temporary while we 
   // use dummy data.

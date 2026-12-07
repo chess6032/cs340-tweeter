@@ -1,6 +1,7 @@
 import { AuthToken, Status, FakeData } from "tweeter-shared";
+import { Service } from "./Service";
 
-export default class StatusService {
+export default class StatusService implements Service {
   public async loadMoreFeeds (
     authToken: AuthToken,
     userAlias: string,

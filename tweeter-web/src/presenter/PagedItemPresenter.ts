@@ -1,15 +1,20 @@
 import { AuthToken, User } from "tweeter-shared";
 import UserService from "../model.service/UserService";
 import { Presenter, View } from "./Presenter";
+import { Service } from "../model.service/Service";
+
+export const PAGE_SIZE = 10;
 
 export interface PagedItemView<T> extends View {
   addItems: (items: T[]) => void;
 }
 
-export abstract class PagedItemPresenter<T> extends Presenter<PagedItemView<T>> {
-  private userService: UserService = new UserService();
+export abstract class PagedItemPresenter<T, U extends Service> extends Presenter<PagedItemView<T>> {
   private _hasMoreItems: boolean = true;
   private _lastItem: T | null = null;
+  
+  private userService: UserService = new UserService();
+  private service: U = this.serviceFactory(); // ig you can't just say `service = new U();` :/
 
   protected constructor(view: PagedItemView<T>) {
     super(view);
@@ -34,5 +39,28 @@ export abstract class PagedItemPresenter<T> extends Presenter<PagedItemView<T>> 
     return await this.userService.getUser(authToken, alias);
   }
 
-  public abstract loadMoreItems(authToken: AuthToken, userAlias: string): void;
+  public async loadMoreItems(
+    authToken: AuthToken, 
+    userAlias: string,
+  ) {
+    await this.doFailureReportingOperation(async () => {
+      const [newItems, hasMore] = await this.fetchMoreItems(      
+        authToken,
+        userAlias,
+        // PAGE_SIZE,
+        // this.lastItem
+      );
+
+      this.hasMoreItems = hasMore;
+      this.lastItem = newItems.length > 0
+        ? newItems[newItems.length - 1]
+        : null;
+      this.view.addItems(newItems);
+    }, `load ${this.itemDescription()}`);
+  }
+
+  protected abstract itemDescription(): string;
+  protected abstract serviceFactory(): U;
+  protected abstract fetchMoreItems(authToken: AuthToken, userAlias: string): Promise<[T[], boolean]>;
 }
+

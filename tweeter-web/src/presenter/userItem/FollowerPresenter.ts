@@ -2,8 +2,6 @@ import { AuthToken } from "tweeter-shared";
 import { FollowService } from "../../model.service/FollowService";
 import { UserItemPresenter, UserItemView } from "./UserItemPresenter";
 
-export const PAGE_SIZE = 10;
-
 export class FollowerPresenter extends UserItemPresenter {
   private service: FollowService = new FollowService();
 
