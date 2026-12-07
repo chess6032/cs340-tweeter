@@ -17,6 +17,18 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     super(view);
   }
 
+  private async setCount(
+    authToken: AuthToken,
+    displayedUser: User,
+    viewCountSetter: (value: number) => void,
+    serviceCountGetter: (authToken: AuthToken, user: User) => Promise<number>,
+    item: string
+  ) {
+    await this.doFailureReportingOperation(async () => {
+      viewCountSetter(await serviceCountGetter(authToken, displayedUser));
+    }, `get ${item} count`);
+  }
+
   public async setIsFollowerStatus(
     authToken: AuthToken,
     currentUser: User,
@@ -37,18 +49,34 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     authToken: AuthToken,
     displayedUser: User,
   ) {
-    await this.doFailureReportingOperation(async () => {
-      this.view.setFolloweeCount(await this.service.getFolloweeCount(authToken, displayedUser));
-    }, "get followees count");
+    await this.setCount(
+      authToken,
+      displayedUser,
+      this.view.setFolloweeCount,
+      this.service.getFolloweeCount,
+      "followees"
+    );
+
+    // await this.doFailureReportingOperation(async () => {
+    //   this.view.setFolloweeCount(await this.service.getFolloweeCount(authToken, displayedUser));
+    // }, "get followees count");
   }
 
   public async setNumbFollowers (
     authToken: AuthToken,
     displayedUser: User,
   ) {
-    await this.doFailureReportingOperation(async () => {
-      this.view.setFollowerCount(await this.service.getFollowerCount(authToken, displayedUser));
-    }, "get followers count");
+    await this.setCount(
+      authToken,
+      displayedUser,
+      this.view.setFollowerCount,
+      this.service.getFollowerCount,
+      "followers"
+    );
+
+    // await this.doFailureReportingOperation(async () => {
+    //   this.view.setFollowerCount(await this.service.getFollowerCount(authToken, displayedUser));
+    // }, "get followers count");
   }
 
   public async followDisplayedUser(

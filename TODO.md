@@ -18,7 +18,7 @@
     - TIP: use template method(?), similar to `doFailureReportingOperation()` (`doAuthenticationOperation()`).
   - [ ] `UserInfoPresenter`:
     - [ ] `followUser()` & `unfollowUser()`
-    - [ ] `setNumbFollowees()` & `setNumbFollowers()`
+    - [X] `setNumbFollowees()` & `setNumbFollowers()`
   - [ ] others...? (I don't see any but maybe there is.)
 
 ### Step 2: Paged Presenters
