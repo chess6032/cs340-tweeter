@@ -1,28 +1,23 @@
-import { AuthToken } from "tweeter-shared";
+import { AuthToken, Status } from "tweeter-shared";
 import { StatusItemPresenter, StatusItemView } from "./StatusItemPresenter";
 import StatusService from "../../model.service/StatusService";
+import { PAGE_SIZE } from "../PagedItemPresenter";
 
-export class FeedPresenter extends StatusItemPresenter{
-  private service: StatusService = new StatusService();
-
+export class FeedPresenter extends StatusItemPresenter {
   public constructor(view: StatusItemView) {
     super(view);
   }
 
-  public async loadMoreItems(authToken: AuthToken, userAlias: string) {
-    await this.doFailureReportingOperation(async () => {
-      const [newItems, hasMore] = await this.service.loadMoreFeeds(
-        authToken,
-        userAlias,
-        PAGE_SIZE,
-        this.lastItem
-      );
+  protected itemDescription(): string {
+    return "feed items";
+  }
 
-      this.hasMoreItems = hasMore;
-      this.lastItem = newItems.length > 0
-        ? newItems[newItems.length - 1]
-        : null;
-      this.view.addItems(newItems);
-    }, "load feed items");
+  protected override async fetchMoreItems(authToken: AuthToken, userAlias: string): Promise<[Status[], boolean]> {
+    return await this.service.loadMoreFeeds(
+      authToken,
+      userAlias,
+      PAGE_SIZE,
+      this.lastItem
+    );
   }
 }
