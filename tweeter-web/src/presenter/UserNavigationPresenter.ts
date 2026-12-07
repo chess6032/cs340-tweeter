@@ -18,13 +18,6 @@ export class UserNavigationPresenter extends Presenter<UserNavigationView> {
     this.featurePath = featurePath;
   }
 
-  // private async getUser (
-  //   authToken: AuthToken,
-  //   alias: string
-  // ): Promise<User | null> {
-  //   return this.service.getUser(authToken, alias);
-  // }
-
   public extractAlias (value: string): string {
     const index = value.indexOf("@");
     return value.substring(index);
