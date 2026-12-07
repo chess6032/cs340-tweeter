@@ -20,7 +20,9 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "noImplicitOverride": true
+
+    "noImplicitOverride": true,
+    "noImplicitThis": true
   },
   "include": [
     "src"

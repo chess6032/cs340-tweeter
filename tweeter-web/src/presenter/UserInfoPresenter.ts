@@ -56,9 +56,9 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
   }
 
   private async updateDisplayedUserFollowStatus(
-    authToken: AuthToken,
     displayedUser: User,
-    statusUpdater: (authToken: AuthToken, user: User) => Promise<[number, number]>,
+    statusUpdater: () => Promise<[number, number]>,
+    newStatus: boolean,
     actionDescription: string,
   ) {
     var followingUserToast: string = "";
@@ -73,13 +73,10 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
         );
 
         // call service
-        const [followerCount, followeeCount] = await statusUpdater(
-          authToken!,
-          displayedUser!,
-        );
+        const [followerCount, followeeCount] = await statusUpdater();
 
         // update view
-        this.view.setIsFollower(true);
+        this.view.setIsFollower(newStatus);
         this.view.setFollowerCount(followerCount);
         this.view.setFolloweeCount(followeeCount);
       },
@@ -87,7 +84,8 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
       () => {
         this.view.deleteMessage(followingUserToast);
         this.view.setIsLoading(false);
-      }
+      },
+      true
     );
   }
 
@@ -96,9 +94,9 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     displayedUser: User
   ) {
     await this.updateDisplayedUserFollowStatus(
-      authToken,
       displayedUser,
-      this.service.follow,
+      () => this.service.follow(authToken, displayedUser),
+      true,
       "follow"
     );
   }
@@ -108,9 +106,9 @@ export class UserInfoPresenter extends Presenter<UserInfoView> {
     displayedUser: User
   ) {
     await this.updateDisplayedUserFollowStatus(
-      authToken,
       displayedUser,
-      this.service.unfollow,
+      () => this.service.unfollow(authToken, displayedUser),
+      false,
       "unfollow"
     );
   }

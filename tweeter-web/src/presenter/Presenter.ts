@@ -29,15 +29,23 @@ export abstract class Presenter<V extends View> {
   protected async doFailureReportingOperation(
     operation: () => Promise<void>,
     operationDescription: string,
-    postOperation: () => void = () => {}
+    postOperation: () => void = () => {},
+    printStrackTrace: boolean = false
   ) {
     // NOTE: all calls to this func should be awaited
     try {
       await operation();
-    } catch (error) {
+    } catch (error: unknown) {
       this.view.displayErrorMessage(
         `Failed to ${operationDescription} because of exception: ${error}`,
       );
+      if (printStrackTrace) {
+        if (error instanceof Error) {
+          console.log(error.stack);
+        } else {
+          console.log(`(Object thrown was not error (it was ${typeof error}); cannot print stack trace`);
+        }
+      }
     } finally {
       postOperation();
     }
