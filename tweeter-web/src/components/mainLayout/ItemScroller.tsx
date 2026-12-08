@@ -11,7 +11,7 @@ import { Service } from "../../model.service/Service";
 interface Props<T, U extends Service> {
   featurePath: string;
   presenterFactory: (listener: PagedItemView<T>) => PagedItemPresenter<T, U>;
-  itemFactory: (item: T) => JSX.Element;
+  itemFactory: (item: T, featurePath: string) => JSX.Element;
 }
 
 export const ItemScroller = <T, U extends Service>(props: Props<T, U>) => {
@@ -82,7 +82,7 @@ export const ItemScroller = <T, U extends Service>(props: Props<T, U>) => {
             key={index}
             className="row mb-3 mx-0 px-0 border rounded bg-white"
           >
-          {props.itemFactory(item)}
+          {props.itemFactory(item, `${props.featurePath}`)}
           </div>
         ))}
       </InfiniteScroll>

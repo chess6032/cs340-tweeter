@@ -17,9 +17,10 @@
     - [X] You will have to create a factory method to resolve how `UserItemScroller` returns a `UserItem` in its JSX while `StatusItemScroller` returns a `StatusItem`.
       - This factory will be passed through `Props` (in `App`).
       - Return type: `JSX.Element`.
-  - [ ] Replace instances of `UserItemScroller` & `StatusItemScroller` w/ `ItemScroller<User>` & `ItemScroller<Status>`, respectively.
+  - [X] Replace instances of `UserItemScroller` & `StatusItemScroller` w/ `ItemScroller<User>` & `ItemScroller<Status>`, respectively.
     - (Look in the `App` component.)
-      - [ ] `Feed`/`Story` and `Follower`/`Followee` will have identical factories. So define the two factory implementations in `App` and then re-use them.
+      - [X] `Feed`/`Story` and `Follower`/`Followee` will have identical factories. So define the two factory implementations in `App` and then re-use them.
+- [ ] Fix `ItemScroller`s `Props` to not take a generic service class.
 
 > [!TIP]
 >
