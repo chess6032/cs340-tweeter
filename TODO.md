@@ -7,9 +7,25 @@
 - When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.
   - *Is this a bug?*
 
-### Step 4: Removing duplication in components
+### Step 4: Removing duplication in view layer
 
-*(There's another video on this. Come watch it after you finish step 3.)*
+- [ ] De-dupe `UserItemScroller` and `StatusItemScroller`: 
+  - [ ] Combine into a single `ItemScroller` component w/ a generic.
+    - NOTE: `Props` by necessity will have to be generic, too.
+    - [ ] You will have to create a factory method to resolve how `UserItemScroller` returns a `UserItem` in its JSX while `StatusItemScroller` returns a `StatusItem`.
+      - This factory will be passed through `Props` (in `App`).
+        - [ ] `Feed`/`Story` and `Follower`/`Followee` will have identical factories. So define the two factory implementations in `App` and then re-use them.
+      - Return type: `JSX.Element`.
+  - [ ] Replace instances of `UserItemScroller` & `StatusItemScroller` w/ `ItemScroller<User>` & `ItemScroller<Status>`, respectively.
+    - (Look in the `App` component.)
+
+> [!TIP]
+>
+> To add a generic to a React component, make the function a generic:
+> 
+> ```ts
+> const FooComponent = <T>(props: Props) => { /* ... */ };
+> ```
 
 ### Step 3: Removing rest of duplication in presenters
 

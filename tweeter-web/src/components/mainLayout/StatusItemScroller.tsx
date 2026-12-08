@@ -1,15 +1,16 @@
-import { Status } from "tweeter-shared";
 import { useState, useEffect, useRef } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useParams } from "react-router-dom";
-import StatusItem from "../statusItem/StatusItem";
 import { useMessageActions } from "../toaster/MessageHooks";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
-import { StatusItemPresenter, StatusItemView } from "../../presenter/statusItem/StatusItemPresenter";
+import { PagedItemView } from "../../presenter/PagedItemPresenter";
+import { Status } from "tweeter-shared";
+import StatusItem from "../statusItem/StatusItem";
+import { StatusItemPresenter } from "../../presenter/statusItem/StatusItemPresenter";
 
 interface Props {
   featurePath: string;
-  presenterFactory: (listener: StatusItemView) => StatusItemPresenter;
+  presenterFactory: (listener: PagedItemView<Status>) => StatusItemPresenter;
 }
 
 const StatusItemScroller = (props: Props) => {
@@ -20,7 +21,7 @@ const StatusItemScroller = (props: Props) => {
   const { setDisplayedUser } = useUserInfoActions();
   const { displayedUser: displayedUserAliasParam } = useParams();
 
-  const listener: StatusItemView = { // observer for updating this view
+  const listener: PagedItemView<Status> = { // observer for updating this view
     addItems: (newItems: Status[]) =>
       setItems((previousItems) => [...previousItems, ...newItems]),
     displayErrorMessage
@@ -29,7 +30,13 @@ const StatusItemScroller = (props: Props) => {
   const presenterRef = useRef<StatusItemPresenter | null>(null);
   if (!presenterRef.current) {
     presenterRef.current = props.presenterFactory(listener);
-  }
+  }  
+  // ^ Whatever's inside the parameters for useRef() is evaluated each time the hook 
+  //   is invoked---that is, whenever the component re-renders. Hence, if we were to pass in
+  //   a call to `props.presenterFactory()` into useRef(), that factory would be invoked each 
+  //   re-render---even though its return would be thrown out.
+  //   TL;DR: Passing in `null` is an optimization. We'd get the same result if we passed
+  //   `props.presenterFactory()` into useRef(), but that wouldn't be as efficient.
 
   // Update the displayed user context variable whenever the displayedUser url parameter changes. This allows browser forward and back buttons to work correctly.
   useEffect(() => {
@@ -47,6 +54,7 @@ const StatusItemScroller = (props: Props) => {
   }, [displayedUserAliasParam]);
 
   // Initialize the component whenever the displayed user changes
+  // (That is, whenever a different user is clicked.)
   useEffect(() => {
     // reset
     setItems(() => []);
@@ -54,7 +62,6 @@ const StatusItemScroller = (props: Props) => {
     // initialize
     loadMoreItems();
   }, [displayedUser]);
-
 
   const loadMoreItems = async () => {
     presenterRef.current!.loadMoreItems(authToken!, displayedUserAliasParam!);
