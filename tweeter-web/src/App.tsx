@@ -10,22 +10,16 @@ import Login from "./components/authentication/login/Login";
 import Register from "./components/authentication/register/Register";
 import MainLayout from "./components/mainLayout/MainLayout";
 import Toaster from "./components/toaster/Toaster";
-// import UserItemScroller from "./components/mainLayout/UserItemScroller";
-// import StatusItemScroller from "./components/mainLayout/StatusItemScroller";
 import { useUserInfo } from "./components/userInfo/UserInfoHooks";
-// import { UserItemView } from "./presenter/userItem/UserItemPresenter";
 import { FolloweePresenter } from "./presenter/userItem/FolloweePresenter";
 import { FollowerPresenter } from "./presenter/userItem/FollowerPresenter";
-// import { StatusItemView } from "./presenter/statusItem/StatusItemPresenter";
 import { StoryPresenter } from "./presenter/statusItem/StoryPresenter";
 import { FeedPresenter } from "./presenter/statusItem/FeedPresenter";
 import { ItemScroller } from "./components/mainLayout/ItemScroller";
 import { Status, User } from "tweeter-shared";
-import StatusService from "./model.service/StatusService";
 import { PagedItemView } from "./presenter/PagedItemPresenter";
 import StatusItem from "./components/statusItem/StatusItem";
 import UserItem from "./components/userItem/UserItem";
-import { FollowService } from "./model.service/FollowService";
 
 const App = () => {
   const { currentUser, authToken } = useUserInfo();
