@@ -5,16 +5,14 @@ import { useMessageActions } from "../toaster/MessageHooks";
 import { useUserInfo, useUserInfoActions } from "../userInfo/UserInfoHooks";
 import { PagedItemView } from "../../presenter/PagedItemPresenter";
 import { PagedItemPresenter } from "../../presenter/PagedItemPresenter";
-import { Service } from "../../model.service/Service";
 
-// FIXME: is it bad for view to have dependency on service layer?
-interface Props<T, U extends Service> {
+interface Props<T> {
   featurePath: string;
-  presenterFactory: (listener: PagedItemView<T>) => PagedItemPresenter<T, U>;
+  presenterFactory: (listener: PagedItemView<T>) => PagedItemPresenter;
   itemFactory: (item: T, featurePath: string) => JSX.Element;
 }
 
-export const ItemScroller = <T, U extends Service>(props: Props<T, U>) => {
+export const ItemScroller = <T,>(props: Props<T>) => {
   const { displayErrorMessage } = useMessageActions();
   const [items, setItems] = useState<T[]>([]);
 
@@ -28,7 +26,7 @@ export const ItemScroller = <T, U extends Service>(props: Props<T, U>) => {
     displayErrorMessage
   };
 
-  const presenterRef = useRef<PagedItemPresenter<T, U> | null>(null);
+  const presenterRef = useRef<PagedItemPresenter | null>(null);
   if (!presenterRef.current) {
     presenterRef.current = props.presenterFactory(listener);
   }

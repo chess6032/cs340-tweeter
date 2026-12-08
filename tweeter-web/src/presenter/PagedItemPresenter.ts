@@ -9,7 +9,14 @@ export interface PagedItemView<T> extends View {
   addItems: (items: T[]) => void;
 }
 
-export abstract class PagedItemPresenter<T, U extends Service> extends Presenter<PagedItemView<T>> {
+export interface PagedItemPresenter {
+  hasMoreItems: boolean;
+  reset: () => void;
+  getUser: (authToken: AuthToken, alias: string) => Promise<User | null>;
+  loadMoreItems: (authToken: AuthToken, alias: string) => void;
+}
+
+export abstract class PagedItemPresenterBase<T, U extends Service> extends Presenter<PagedItemView<T>> implements PagedItemPresenter {
   private _hasMoreItems: boolean = true;
   private _lastItem: T | null = null;
   

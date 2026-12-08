@@ -20,7 +20,7 @@
   - [X] Replace instances of `UserItemScroller` & `StatusItemScroller` w/ `ItemScroller<User>` & `ItemScroller<Status>`, respectively.
     - (Look in the `App` component.)
       - [X] `Feed`/`Story` and `Follower`/`Followee` will have identical factories. So define the two factory implementations in `App` and then re-use them.
-- [ ] Fix `ItemScroller`s `Props` to not take a generic service class.
+- [X] Fix `ItemScroller` and `Props` to not take require service class as a generic.
 
 > [!TIP]
 >

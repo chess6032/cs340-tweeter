@@ -59,9 +59,6 @@ const AuthenticatedRoutes = () => {
     return <UserItem user={item} featurePath={featurePath} />
   }
 
-  // FIXME: is it bad that App has to import StatusService and FollowService, from the view layer?
-  // FIXME: I don't like that these scrollers need to know the service used by the presenter created by the presenter factory.
-
   return (
     <Routes>
       <Route element={<MainLayout />}>
@@ -70,7 +67,7 @@ const AuthenticatedRoutes = () => {
           key={`feed-${displayedUser!.alias}`}
           path="feed/:displayedUser" 
           element={
-            <ItemScroller<Status, StatusService>
+            <ItemScroller<Status>
               featurePath="/feed"
               presenterFactory={(view: PagedItemView<Status>) => new FeedPresenter(view)}
               itemFactory={statusItemFactory}
@@ -81,7 +78,7 @@ const AuthenticatedRoutes = () => {
           key={`story-${displayedUser!.alias}`}
           path="story/:displayedUser" 
           element={
-            <ItemScroller<Status, StatusService> 
+            <ItemScroller<Status> 
               featurePath="/story"
               presenterFactory={(view: PagedItemView<Status>) => new StoryPresenter(view)} 
               itemFactory={statusItemFactory}
@@ -91,7 +88,7 @@ const AuthenticatedRoutes = () => {
         <Route 
           path="followees/:displayedUser" 
           element={
-            <ItemScroller<User, FollowService>
+            <ItemScroller<User>
               key={`followees-${displayedUser!.alias}`}
               featurePath="/followees"
               presenterFactory={(view: PagedItemView<User>) => new FolloweePresenter(view)}
@@ -102,7 +99,7 @@ const AuthenticatedRoutes = () => {
         <Route 
           path="followers/:displayedUser"
           element={
-            <ItemScroller<User, FollowService>
+            <ItemScroller<User>
               key={`followers-${displayedUser!.alias}`}
               featurePath="/followers"
               presenterFactory={(view: PagedItemView<User>) => new FollowerPresenter(view) }
