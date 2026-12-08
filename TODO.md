@@ -4,8 +4,9 @@
 
 ### BUGS & PROBLEMS
 
-- When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.
+- ~~When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.~~
   - *Is this a bug?*
+  - *This was a bug. The scroller components for the stories and feeds tabs had the same structure but didn't have their own keys, so React thought they were the same thing.*
 
 ### Step 4: Removing duplication in view layer
 

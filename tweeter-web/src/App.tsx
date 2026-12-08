@@ -62,6 +62,7 @@ const AuthenticatedRoutes = () => {
           path="feed/:displayedUser" 
           element={
             <ItemScroller<Status>
+              key={`feed-${displayedUser!.alias}`}
               featurePath="/feed"
               presenterFactory={(view: PagedItemView<Status>) => new FeedPresenter(view)}
               itemFactory={statusItemFactory}
@@ -72,7 +73,8 @@ const AuthenticatedRoutes = () => {
           key={`story-${displayedUser!.alias}`}
           path="story/:displayedUser" 
           element={
-            <ItemScroller<Status> 
+            <ItemScroller<Status>
+              key={`story-${displayedUser!.alias}`}
               featurePath="/story"
               presenterFactory={(view: PagedItemView<Status>) => new StoryPresenter(view)} 
               itemFactory={statusItemFactory}
