@@ -6,8 +6,6 @@
 
 - When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.
   - *Is this a bug?*
-- `ItemScroller` (and in the future, `App`) has a reference to the `Service` class from the view layer.
-  - *Is it bad for the view layer to have a dependency w/ the service layer?*
 
 ### Step 4: Removing duplication in view layer
 
