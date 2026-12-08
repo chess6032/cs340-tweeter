@@ -2,22 +2,24 @@
 
 ## Milestone 2B
 
-### BUGS
+### BUGS & PROBLEMS
 
 - When switching between Feed to Story tab (without clicking a user link), the number of items scrolled stays the same.
   - *Is this a bug?*
+- `ItemScroller` (and in the future, `App`) has a reference to the `Service` class from the view layer.
+  - *Is it bad for the view layer to have a dependency w/ the service layer?*
 
 ### Step 4: Removing duplication in view layer
 
-- [ ] De-dupe `UserItemScroller` and `StatusItemScroller`: 
-  - [ ] Combine into a single `ItemScroller` component w/ a generic.
+- [X] De-dupe `UserItemScroller` and `StatusItemScroller`: 
+  - [X] Combine into a single `ItemScroller` component w/ a generic.
     - NOTE: `Props` by necessity will have to be generic, too.
-    - [ ] You will have to create a factory method to resolve how `UserItemScroller` returns a `UserItem` in its JSX while `StatusItemScroller` returns a `StatusItem`.
+    - [X] You will have to create a factory method to resolve how `UserItemScroller` returns a `UserItem` in its JSX while `StatusItemScroller` returns a `StatusItem`.
       - This factory will be passed through `Props` (in `App`).
-        - [ ] `Feed`/`Story` and `Follower`/`Followee` will have identical factories. So define the two factory implementations in `App` and then re-use them.
       - Return type: `JSX.Element`.
   - [ ] Replace instances of `UserItemScroller` & `StatusItemScroller` w/ `ItemScroller<User>` & `ItemScroller<Status>`, respectively.
     - (Look in the `App` component.)
+      - [ ] `Feed`/`Story` and `Follower`/`Followee` will have identical factories. So define the two factory implementations in `App` and then re-use them.
 
 > [!TIP]
 >
