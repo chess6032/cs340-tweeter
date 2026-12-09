@@ -1,5 +1,15 @@
 # Notes
 
+## M2C
+
+- CONVENTION: The test for a file `src/X/Y/foo.ts` is placed in `tests/X/Y/foo.test.ts`.
+  - (This convention is specified in `"jest":"testMatch"` in `package.json`.)
+- Jest's `it()` is an alias for `test()` that makes things read more English-ly.
+- Make a mock when stubbing and verifying. Use an *instance* of the mock in all other cases.
+- TODO: mocks vs. spies.
+- You can use a spy for private members in a class (or something idk). Make the private member accessible by a getter, then have a spy (or mock? idk) override this getter to return a mock instance.
+  - (Use `when().thenReturn()`)
+
 ## M2A
 
 TODO: add notes on *why* to move to a MVP model.
