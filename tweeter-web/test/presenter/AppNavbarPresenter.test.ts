@@ -45,6 +45,8 @@ describe("AppNavbarPresenter", () => {
     async () => {
       await appNavbarPresenter.logOut(dummyAuthToken);
 
+      // (no error message displayed)
+      verify(mockAppNavbarPresenterView.displayErrorMessage(anything())).never();
       // info message was cleared
       verify(mockAppNavbarPresenterView.deleteMessage(anything())).once();
       // user info was cleared
@@ -54,5 +56,23 @@ describe("AppNavbarPresenter", () => {
     }
   )
 
+  it("the presenter tells the view to display an error message and does not tell it to clear " +
+    "the info message, clear the user info or navigate to the login page when unsuccessful",
+    async () => {
+      let error = new Error("An (intentional) error occured. :O");
+      when(mockService.logout(anything())).thenThrow(error);
 
+      await appNavbarPresenter.logOut(dummyAuthToken);
+      // ^ intervenes to throw error instead of doing normal service behavior
+      
+      // displays error message
+      verify(mockAppNavbarPresenterView.displayErrorMessage(`Failed to log user out because of exception: ${error.message}`)).once();
+      // does NOT clear info message
+      verify(mockAppNavbarPresenterView.deleteMessage(anything())).never();
+      // does NOT clear user info
+      verify(mockAppNavbarPresenterView.clearUserInfo()).never();
+      // does NOT navigate to login page
+      verify(mockAppNavbarPresenterView.navigateTo("/login")).never();
+    }
+  )
 })

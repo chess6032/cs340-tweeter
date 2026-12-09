@@ -36,8 +36,9 @@ export abstract class Presenter<V extends View> {
     try {
       await operation();
     } catch (error: unknown) {
+      const errMsg: string = error instanceof Error ? error.message : `${error}`;
       this.view.displayErrorMessage(
-        `Failed to ${operationDescription} because of exception: ${error}`,
+        `Failed to ${operationDescription} because of exception: ${errMsg}`,
       );
       if (printStrackTrace) {
         if (error instanceof Error) {
