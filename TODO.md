@@ -1,5 +1,34 @@
 # TODO
 
+## Milestone 2C
+
+- [ ] Install testing packages (Jest, ts-mockito, React Testing Library). ([Guide](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/tweeter-project-testing-setup-tutorial.md))
+- [ ] **PRESENTER TESTS**
+  - [ ] **Follow [video](https://youtu.be/sZ2ezpJXXQo)** to create a test for **`AppNavbarPresenter`** to test the following functionalities of its **logout method**:
+    - 1. Presenter tells view to display a **"logging out" message**.
+    - 2. Presenter **calls logout** on user service w/ **correct auth token**.
+    - 3. **When logout succeeds**, presenter tells view to clear previously-displayed info message, clear user info, and navigate to login page. 
+    - 4. **When logout fails**, presenter tells view to display an error message (and does *not* tell it to clear previously-displayed info message), and clear user info (or navigate to login page).
+  - [ ] **On your own**, write a test for **`PostStatusPresenter`** that tests **`postStatus()`**'s functionality:
+    - [ ] Presenter tells view to display a **"logging out" message**.
+    - [ ] Presenter **calls logout** on user service w/ **correct auth token**.
+    - [ ] **When logout succeeds**, presenter tells view to clear previously-displayed info message, clear user info, and navigate to login page. 
+    - [ ] **When logout fails**, presenter tells view to display an error message (and does *not* tell it to clear previously-displayed info message), and clear user info (or navigate to login page).
+- [ ] **COMPONENT TESTS**
+  - [ ] **Follow [video](https://youtu.be/ZDRS5fqIemU)** to write a test for the **`Login`** component, which tests the following functionality:
+    - 1. When first rendered, the sign-in button is disabled.
+    - 2. The sign-in button is enabled when both the alias and password fields have text.
+    - 3. The sign-in button is disabled if either the alias or password field is cleared.
+    - 4. The presenter's login method is called w/ correct params when the sign-in button is pressed.
+  - [ ] **On your own**, write a test for the **`PostStatus`** component, testing the following functionality:
+    - [ ] When first rendered, the "Post Status" and "Clear" buttons are both disabled.
+    - [ ] Both buttons are enabled when the text field has text.
+    - [ ] Both buttons are disabled when the text field is cleared.
+    - [ ] Presenter's `postStatus()` method is called w/ correct parameters when the "Post Status" button is pressed.
+    - NOTE: You will have to mock the `userInfoHook()`, and [it is recommended](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/milestone-2c.md#poststatus-component-test) you do so w/ Jest.
+- [ ] **Fill out and submit the [Milestone Report](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/milestone-2c-docs.md)**.
+  - (This document may be submitted before or after the passoff.)
+
 ## Milestone 2B
 
 ### BUGS & PROBLEMS
