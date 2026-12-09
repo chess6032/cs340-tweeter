@@ -14,6 +14,7 @@ describe("AppNavbarPresenter", () => {
     // executed once before every test
     mockAppNavbarPresenterView = mock<AppNavbarView>();
     const mockAppNavbarPresenterViewInstance = instance(mockAppNavbarPresenterView);
+    when(mockAppNavbarPresenterView.displayInfoMessage(anything(), 0)).thenReturn('messageIdFoo');
 
     const appNavbarPresenterSpy = spy(new AppNavbarPresenter(mockAppNavbarPresenterViewInstance));
                                                   // ^ it's really important you pass an *instance* from the mock,
@@ -48,7 +49,7 @@ describe("AppNavbarPresenter", () => {
       // (no error message displayed)
       verify(mockAppNavbarPresenterView.displayErrorMessage(anything())).never();
       // info message was cleared
-      verify(mockAppNavbarPresenterView.deleteMessage(anything())).once();
+      verify(mockAppNavbarPresenterView.deleteMessage('messageIdFoo')).once();
       // user info was cleared
       verify(mockAppNavbarPresenterView.clearUserInfo()).once();
       // navigated to login page
@@ -68,7 +69,7 @@ describe("AppNavbarPresenter", () => {
       // displays error message
       verify(mockAppNavbarPresenterView.displayErrorMessage(`Failed to log user out because of exception: ${error.message}`)).once();
       // does NOT clear info message
-      verify(mockAppNavbarPresenterView.deleteMessage(anything())).never();
+      verify(mockAppNavbarPresenterView.deleteMessage('messageIdFoo')).never();
       // does NOT clear user info
       verify(mockAppNavbarPresenterView.clearUserInfo()).never();
       // does NOT navigate to login page
