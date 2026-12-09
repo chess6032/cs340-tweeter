@@ -8,11 +8,13 @@ export interface PostStatusView extends MessageView {
 }
 
 export class PostStatusPresenter extends Presenter<PostStatusView> {
-  private service: PostStatusService = new PostStatusService();
+  private _service: PostStatusService = new PostStatusService();
 
   public constructor(view: PostStatusView) {
     super(view);
   }
+
+  public get service() { return this._service; }
 
   private async postStatus (
     authToken: AuthToken,

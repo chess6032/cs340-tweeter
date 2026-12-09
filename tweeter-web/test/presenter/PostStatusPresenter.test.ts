@@ -1,10 +1,12 @@
 import { AuthToken, Status, User } from "tweeter-shared";
 import { PostStatusPresenter, PostStatusView } from "../../src/presenter/PostStatusPresenter";
-import { instance, mock, verify } from "@typestrong/ts-mockito";
+import { anything, capture, instance, mock, spy, verify, when } from "@typestrong/ts-mockito";
+import { PostStatusService } from "../../src/model.service/PostStatusService";
 
 describe("PostStatusPresenter", () => {
   let mockPresenterView: PostStatusView;
   let presenter: PostStatusPresenter;
+  let mockService: PostStatusService;
 
   const dummyAuthToken: AuthToken = new AuthToken("skibidi", Date.now());
   const dummyUser = new User("foo", "bar", "@foobar", "xyz");
@@ -13,7 +15,12 @@ describe("PostStatusPresenter", () => {
   beforeEach(() => {
     mockPresenterView = mock<PostStatusView>();
     const mockPresenterViewInstance = instance(mockPresenterView);
-    presenter = new PostStatusPresenter(mockPresenterViewInstance);
+
+    const presenterSpy = spy(new PostStatusPresenter(mockPresenterViewInstance));
+    presenter = instance(presenterSpy);
+
+    mockService = mock<PostStatusService>();
+    when(presenterSpy.service).thenReturn(instance(mockService));
   })
 
   it("tells the view to display a posting status message", async () => {
@@ -22,6 +29,11 @@ describe("PostStatusPresenter", () => {
   })
 
   it("calls postStatus on the post status service with the correct status string and auth token", async () => {
+    await presenter.submitPost(dummyAuthToken, dummyUser, "test 2");
+    const [, status] = capture(mockService.postStatus).last();
+    const capturedStatus: Status = status;
+    verify(mockService.postStatus(dummyAuthToken, anything())).once(); // verify correct auth token
+    expect(capturedStatus.post).toBe("test 2");                        // verify correct status
     
   })
 
