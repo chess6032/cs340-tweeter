@@ -4,7 +4,7 @@
 
 - [X] Install testing packages (Jest, ts-mockito, React Testing Library). ([Guide](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/tweeter-project-testing-setup-tutorial.md))
 - [ ] **PRESENTER TESTS**
-  - [ ] **Follow [video](https://youtu.be/sZ2ezpJXXQo?t=320)** to create a test for **`AppNavbarPresenter`** to test the following functionalities of its **logout method**:
+  - [X] **Follow [video](https://youtu.be/sZ2ezpJXXQo?t=320)** to create a test for **`AppNavbarPresenter`** to test the following functionalities of its **logout method**:
     - 1. Presenter tells view to display a **"logging out" message**.
     - 2. Presenter **calls logout** on user service w/ **correct auth token**.
     - 3. **When logout succeeds**, presenter tells view to clear previously-displayed info message, clear user info, and navigate to login page. 
