@@ -27,6 +27,7 @@
     "build": "tsc && vite build",
     "start": "vite",
     "all": "npm run clean && npm run build && npm run start",
+    "test": "jest --passWithNoTests",
     "serve": "vite preview",
     "reload": "npm run build && npm run serve"
   },
@@ -66,5 +67,20 @@
     "vite": "^4.5.2",
     "vite-plugin-svgr": "^3.3.0",
     "vite-tsconfig-paths": "^4.3.1"
-  }
+  },
+  "jest": {
+    "verbose": true,
+    "testEnvironment": "jsdom",
+    "moduleNameMapper": {
+        "\\.(css|less)$": "<rootDir>/test/__mocks__/styleMock.js"
+    },
+    "testMatch": [
+        "<rootDir>/test/**/*.test.tsx",
+        "<rootDir>/test/**/*.test.ts"
+    ],
+    "transform": {
+        "^.+\\.tsx?$": "ts-jest",
+        "\\.js$": "babel-jest"
+    }
+}
 }
