@@ -9,6 +9,7 @@
 - TODO: mocks vs. spies.
 - You can use a spy for private members in a class (or something idk). Make the private member accessible by a getter, then have a spy (or mock? idk) override this getter to return a mock instance.
   - (Use `when().thenReturn()`)
+- GOOD PRACTICE: **Each bug should cause a *specific* test failure**. Each test should be designed to **pinpoint a *specific* problem**. For this reason, we usually keep tests small.
 
 ## M2A
 

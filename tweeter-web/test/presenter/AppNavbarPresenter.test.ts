@@ -1,4 +1,4 @@
-import { capture, instance, mock, spy, verify, when } from "@typestrong/ts-mockito"
+import { anything, capture, instance, mock, spy, verify, when } from "@typestrong/ts-mockito"
 import { AuthToken } from "tweeter-shared";
 import { AppNavbarPresenter, AppNavbarView } from "../../src/presenter/AppNavbarPresenter"
 import { AuthenticationService } from "../../src/model.service/AuthenticationService";
@@ -39,4 +39,20 @@ describe("AppNavbarPresenter", () => {
     let [capturedAuthToken] = capture(mockService.logout).last();
     expect(capturedAuthToken).toEqual(dummyAuthToken);
   })
+
+  it("tells the view to clear the info message that was displayed previously, " +
+    "clears the user info, and navigates to the login page when successful",
+    async () => {
+      await appNavbarPresenter.logOut(dummyAuthToken);
+
+      // info message was cleared
+      verify(mockAppNavbarPresenterView.deleteMessage(anything())).once();
+      // user info was cleared
+      verify(mockAppNavbarPresenterView.clearUserInfo()).once();
+      // navigated to login page
+      verify(mockAppNavbarPresenterView.navigateTo("/login")).once();
+    }
+  )
+
+
 })
