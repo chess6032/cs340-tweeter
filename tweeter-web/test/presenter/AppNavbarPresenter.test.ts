@@ -1,10 +1,12 @@
-import { anything, instance, mock, verify } from "@typestrong/ts-mockito"
+import { capture, instance, mock, spy, verify, when } from "@typestrong/ts-mockito"
 import { AuthToken } from "tweeter-shared";
 import { AppNavbarPresenter, AppNavbarView } from "../../src/presenter/AppNavbarPresenter"
+import { AuthenticationService } from "../../src/model.service/AuthenticationService";
 
 describe("AppNavbarPresenter", () => {
   let mockAppNavbarPresenterView: AppNavbarView;
   let appNavbarPresenter: AppNavbarPresenter;
+  let mockService: AuthenticationService;
 
   const dummyAuthToken = new AuthToken("skibidirizz", Date.now()); // dummy data, so authtoken doesn't matter.
 
@@ -13,12 +15,28 @@ describe("AppNavbarPresenter", () => {
     mockAppNavbarPresenterView = mock<AppNavbarView>();
     const mockAppNavbarPresenterViewInstance = instance(mockAppNavbarPresenterView);
 
-    appNavbarPresenter = new AppNavbarPresenter(mockAppNavbarPresenterViewInstance);
-                                              // ^ it's really important you pass an *instance* from the mock,
-                                              //   not the mock itself.
+    const appNavbarPresenterSpy = spy(new AppNavbarPresenter(mockAppNavbarPresenterViewInstance));
+                                                  // ^ it's really important you pass an *instance* from the mock,
+                                                  //   not the mock itself.
+    appNavbarPresenter = instance(appNavbarPresenterSpy);
+
+    mockService = mock<AuthenticationService>();
+
+    when(appNavbarPresenterSpy.service).thenReturn(instance(mockService)) // overriding
   })
-  it("tells the view to display a logging message", async () => {
+
+  it("tells the view to display a logging out message", async () => {
     await appNavbarPresenter.logOut(dummyAuthToken);
     verify(mockAppNavbarPresenterView.displayInfoMessage("Logging Out...", 0)).once();
-  }) // it() is an alias for test()
+  }) 
+
+  it("calls logout on the user service with the correct auth token", async () => {
+    await appNavbarPresenter.logOut(dummyAuthToken);
+    verify(mockService.logout(dummyAuthToken)).once();
+
+    // -- Demonstration: Catching params passed into a func --
+    // (not needed in this case, since we verified w/ a specific )
+    let [capturedAuthToken] = capture(mockService.logout).last();
+    expect(capturedAuthToken).toEqual(dummyAuthToken);
+  })
 })

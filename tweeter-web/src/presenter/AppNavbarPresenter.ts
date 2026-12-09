@@ -7,10 +7,14 @@ export interface AppNavbarView extends MessageView, NavigatorView {
 }
 
 export class AppNavbarPresenter extends Presenter<AppNavbarView> {
-  private service: AuthenticationService = new AuthenticationService();
+  private _service: AuthenticationService = new AuthenticationService();
 
   public constructor(view: AppNavbarView) {
     super(view);
+  }
+
+  public get service() {
+    return this._service;
   }
 
   public async logOut(authToken: AuthToken) {
