@@ -30,6 +30,6 @@ export class AppNavbarPresenter extends Presenter<AppNavbarView> {
   }
 
   private async logoutService (authToken: AuthToken): Promise<void> {
-    this.service.logout(authToken);
+    await this.service.logout(authToken);
   }
 }
