@@ -25,7 +25,7 @@ const AuthenticationFields = (props: Props) => {
           type="password"
           className="form-control bottom"
           id="passwordInput"
-          aira-label="password"
+          aria-label="password"
           placeholder="Password"
           onKeyDown={props.onKeyDownCallback}
           onChange={(event) => props.setPassword(event.target.value)}
