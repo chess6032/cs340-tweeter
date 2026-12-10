@@ -28,9 +28,11 @@ describe("PostStatus Component", () => {
     expect(postButton).toBeDisabled();
     expect(clearButton).toBeDisabled();
   })
-
-  it("enables both \"Post Status\" and \"Clear\" buttons when text field has text", () => {
-    expect(true).toBe(true);
+  
+  it("enables both \"Post Status\" and \"Clear\" buttons when text field has text", async () => {
+    const { postButton, clearButton } = await renderPostStatusAndFillField();
+    expect(postButton).toBeEnabled();
+    expect(clearButton).toBeEnabled();
   })
   
   it("re-disables \"Post Status\" and \"Clear\" when text field is cleared", () => {
@@ -59,4 +61,13 @@ function renderPostStatusAndGetElements() {
   const clearButton = screen.getByLabelText("clear");
 
   return { user, statusField, postButton, clearButton };
+}
+
+async function renderPostStatusAndFillField() {
+  const elems = renderPostStatusAndGetElements();
+  
+  const status = "foofoo barbar fizzbang";
+  await elems.user.type(elems.statusField, status);
+  
+  return { ...elems, status };
 }
