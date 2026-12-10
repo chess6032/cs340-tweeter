@@ -9,11 +9,11 @@
     - 2. Presenter **calls logout** on user service w/ **correct auth token**.
     - 3. **When logout succeeds**, presenter tells view to clear previously-displayed info message, clear user info, and navigate to login page. 
     - 4. **When logout fails**, presenter tells view to display an error message (and does *not* tell it to clear previously-displayed info message), and clear user info (or navigate to login page).
-  - [ ] **On your own**, write a test for **`PostStatusPresenter`** that tests **`postStatus()`**'s functionality:
+  - [X] **On your own**, write a test for **`PostStatusPresenter`** that tests **`postStatus()`**'s functionality:
     - [X] The presenter tells the view to display a posting status message.
     - [X] The presenter calls postStatus on the post status service with the correct status string and auth token.
-    - [ ] When posting of the status is successful, the presenter tells the view to clear the info message that was displayed previously, clear the post, and display a status posted message.
-    - [ ] When posting of the status is not successful, the presenter tells the view to clear the info message and display an error message but does not tell it to clear the post or display a status posted message.
+    - [X] When posting of the status is successful, the presenter tells the view to clear the info message that was displayed previously, clear the post, and display a status posted message.
+    - [X] When posting of the status is not successful, the presenter tells the view to clear the info message and display an error message but does not tell it to clear the post or display a status posted message.
 - [ ] **COMPONENT TESTS**
   - [ ] **Follow [video](https://youtu.be/ZDRS5fqIemU)** to write a test for the **`Login`** component, which tests the following functionality:
     - 1. When first rendered, the sign-in button is disabled.
