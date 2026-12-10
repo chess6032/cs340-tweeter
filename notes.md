@@ -10,6 +10,9 @@
 - You can use a spy for private members in a class (or something idk). Make the private member accessible by a getter, then have a spy (or mock? idk) override this getter to return a mock instance.
   - (Use `when().thenReturn()`)
 - GOOD PRACTICE: **Each bug should cause a *specific* test failure**. Each test should be designed to **pinpoint a *specific* problem**. For this reason, we usually keep tests small.
+- Some components must be rendered from a router, because they get some of their functionality from the router (e.g., `Login`'s navigation would fail if it weren't rendered in a router). But in a test, `<BrowserRouter>` is the wrong thing to use, because you're not using a browser. Instead, use `<MemoryRouter>`, which puts the URL history right in memory.
+- Use `screen` (from the React Testing Library) to get elements.
+
 
 ## M2A
 
