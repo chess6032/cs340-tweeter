@@ -15,12 +15,22 @@ describe("Login Component", () => {
   })
 
   it("enables sign-in button if both alias & password fields have text", async () => {
-    const { user, signInButton, aliasField, passwordField } = renderLoginAndGetElements("/test2");
-
-    await user.type(aliasField, "@foo");
-    await user.type(passwordField, "bar");
-
+    const { signInButton } = await renderLoginAndFillFields("/test2");
     expect(signInButton).toBeEnabled();
+  })
+  
+  it("disables sign-in button if either alias or password field is cleared", async () => {
+    const { user, signInButton, aliasField, passwordField } = await renderLoginAndFillFields("/test3");
+    expect(signInButton).toBeEnabled();
+
+    await user.clear(aliasField);
+    expect(signInButton).toBeDisabled();
+
+    await user.type(aliasField, "@foo2");
+    expect(signInButton).toBeEnabled();
+
+    await user.clear(passwordField);
+    expect(signInButton).toBeDisabled();
   })
 })
 
@@ -42,4 +52,13 @@ function renderLoginAndGetElements(originalUrl: string) {
   const passwordField = screen.getByLabelText("password");
 
   return { user, signInButton, aliasField, passwordField };
+}
+
+async function renderLoginAndFillFields(originalUrl: string) {
+  const elems = renderLoginAndGetElements(originalUrl);
+
+  await elems.user.type(elems.aliasField, "@foo");
+  await elems.user.type(elems.passwordField, "bar");
+  
+  return elems;
 }
