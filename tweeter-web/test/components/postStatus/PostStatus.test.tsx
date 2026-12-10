@@ -1,9 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom"
-import { AuthToken, User } from "tweeter-shared";
+import { anything, capture, instance, mock, verify } from "@typestrong/ts-mockito";
+import { AuthToken, Status, User } from "tweeter-shared";
 import { useUserInfo } from "../../../src/components/userInfo/UserInfoHooks";
 import PostStatus from "../../../src/components/postStatus/PostStatus";
+import { PostStatusPresenter } from "../../../src/presenter/PostStatusPresenter";
 
 // userInfoHook mock
 jest.mock("../../../src/components/userInfo/UserInfoHooks", () => ({
@@ -58,22 +60,42 @@ describe("PostStatus Component", () => {
     expect(clearButton).toBeDisabled();
   })
   
-  it("calls presenter's postStatus() method, w/ correct params, when \"Post Status\" button is pressed", () => {
-    expect(true).toBe(true);
+  it("calls presenter's postStatus() method, w/ correct params, when \"Post Status\" button is pressed", async () => {
+    const mockPresenter = mock<PostStatusPresenter>();
+    const mockPresenterInstance = instance(mockPresenter);
+
+    const { user, postButton, status}
+      = await renderPostStatusAndFillField(mockPresenterInstance);
+    
+    await user.click(postButton);
+    
+    // verify correct auth & user
+    verify(mockPresenter.submitPost(dummyAuthToken, dummyUser, anything())).once();
+
+    // verify correct status
+    const [,, captured] = capture(mockPresenter.submitPost).last();
+    const capturedStatus: string = captured;
+    expect(capturedStatus).toBe(status);
   })
 
 })
 
-function renderPostStatus() {
-  return render(
-    <PostStatus />
-  );
+function renderPostStatus(presenter?: PostStatusPresenter) {
+  return render
+  (<>
+    { !!presenter ? (
+        <PostStatus presenter={presenter} />
+      ) : (
+        <PostStatus />
+      )
+    }
+  </>);
 }
 
-function renderPostStatusAndGetElements() {
+function renderPostStatusAndGetElements(presenter?: PostStatusPresenter) {
   const user = userEvent.setup();
 
-  renderPostStatus();
+  renderPostStatus(presenter);
 
   const statusField = screen.getByLabelText("status");
   const postButton = screen.getByLabelText("post");
@@ -82,8 +104,8 @@ function renderPostStatusAndGetElements() {
   return { user, statusField, postButton, clearButton };
 }
 
-async function renderPostStatusAndFillField() {
-  const elems = renderPostStatusAndGetElements();
+async function renderPostStatusAndFillField(presenter?: PostStatusPresenter) {
+  const elems = renderPostStatusAndGetElements(presenter);
   
   const status = "foofoo barbar fizzbang";
   await elems.user.type(elems.statusField, status);

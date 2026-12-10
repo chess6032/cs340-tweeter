@@ -14,17 +14,17 @@
     - [X] The presenter calls postStatus on the post status service with the correct status string and auth token.
     - [X] When posting of the status is successful, the presenter tells the view to clear the info message that was displayed previously, clear the post, and display a status posted message.
     - [X] When posting of the status is not successful, the presenter tells the view to clear the info message and display an error message but does not tell it to clear the post or display a status posted message.
-- [ ] **COMPONENT TESTS**
+- [X] **COMPONENT TESTS**
   - [X] **Follow [video](https://youtu.be/ZDRS5fqIemU)** to write a test for the **`Login`** component, which tests the following functionality:
     - 1. When first rendered, the sign-in button is disabled.
     - 2. The sign-in button is enabled when both the alias and password fields have text.
     - 3. The sign-in button is disabled if either the alias or password field is cleared.
     - 4. The presenter's login method is called w/ correct params when the sign-in button is pressed.
-  - [ ] **On your own**, write a test for the **`PostStatus`** component, testing the following functionality:
+  - [X] **On your own**, write a test for the **`PostStatus`** component, testing the following functionality:
     - [X] When first rendered, the "Post Status" and "Clear" buttons are both disabled.
     - [X] Both buttons are enabled when the text field has text.
     - [X] Both buttons are disabled when the text field is cleared.
-    - [ ] Presenter's `postStatus()` method is called w/ correct parameters when the "Post Status" button is pressed.
+    - [X] Presenter's `postStatus()` method is called w/ correct parameters when the "Post Status" button is pressed.
     - NOTE: You will have to mock the `userInfoHook()`, and [it is recommended](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/milestone-2c.md#poststatus-component-test) you do so w/ Jest.
 - [ ] **Fill out and submit the [Milestone Report](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/milestone-2c-docs.md)**.
   - (This document may be submitted before or after the passoff.)
