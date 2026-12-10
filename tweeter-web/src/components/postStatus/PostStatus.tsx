@@ -49,6 +49,7 @@ const PostStatus = () => {
         <textarea
           className="form-control"
           id="postStatusTextArea"
+          aria-label="status"
           rows={10}
           placeholder="What's on your mind?"
           value={post}
@@ -60,6 +61,7 @@ const PostStatus = () => {
       <div className="form-group">
         <button
           id="postStatusButton"
+          aria-label="post"
           className="btn btn-md btn-primary me-1"
           type="button"
           disabled={checkButtonStatus()}
@@ -78,6 +80,7 @@ const PostStatus = () => {
         </button>
         <button
           id="clearStatusButton"
+          aria-label="clear"
           className="btn btn-md btn-secondary"
           type="button"
           disabled={checkButtonStatus()}
