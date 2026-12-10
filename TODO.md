@@ -21,9 +21,9 @@
     - 3. The sign-in button is disabled if either the alias or password field is cleared.
     - 4. The presenter's login method is called w/ correct params when the sign-in button is pressed.
   - [ ] **On your own**, write a test for the **`PostStatus`** component, testing the following functionality:
-    - [ ] When first rendered, the "Post Status" and "Clear" buttons are both disabled.
-    - [ ] Both buttons are enabled when the text field has text.
-    - [ ] Both buttons are disabled when the text field is cleared.
+    - [X] When first rendered, the "Post Status" and "Clear" buttons are both disabled.
+    - [X] Both buttons are enabled when the text field has text.
+    - [X] Both buttons are disabled when the text field is cleared.
     - [ ] Presenter's `postStatus()` method is called w/ correct parameters when the "Post Status" button is pressed.
     - NOTE: You will have to mock the `userInfoHook()`, and [it is recommended](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/milestone-2c.md#poststatus-component-test) you do so w/ Jest.
 - [ ] **Fill out and submit the [Milestone Report](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/milestone-2c-docs.md)**.
