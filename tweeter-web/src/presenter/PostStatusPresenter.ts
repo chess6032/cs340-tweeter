@@ -20,7 +20,7 @@ export class PostStatusPresenter extends Presenter<PostStatusView> {
     authToken: AuthToken,
     newStatus: Status,
   ): Promise<void> {
-    this.service.postStatus(authToken, newStatus);
+    await this.service.postStatus(authToken, newStatus);
   }
 
   public async submitPost(

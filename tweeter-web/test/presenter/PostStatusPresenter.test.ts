@@ -61,7 +61,32 @@ describe("PostStatusPresenter", () => {
   it("tells the view to clear the info message and display an error message but " + 
     "does not tell it to clear the post or display a status posted message if unsuccessful",
     async () => {
+      let error = new Error("An (intentional) error occured!");
+      when(mockService.postStatus(anything(), anything())).thenCall(async () => {
+        await new Promise((f) => setTimeout(f, 2000));
+        throw error;
+        // (I added this await to catch a bug where the presenter misses the error if it 
+        //  doesn't await its call to the service. For some reason, throwing the error here
+        //  works, but if I use .thenThrow(error), the test fails (even when I manually verify
+        //  it's working... ))
+      })
+      
+      await presenter.submitPost(dummyAuthToken, dummyUser, "test 4");
 
+      // (displays info message)
+      verify(mockView.displayInfoMessage("Posting status...", anything())).once();
+
+      // cleared info message
+      verify(mockView.deleteMessage("messageIdFoo")).once();
+
+      // display error message
+      verify(mockView.displayErrorMessage(`Failed to post status because of exception: ${error.message}`)).once();
+
+      // did NOT clear post
+      verify(mockView.setPost("")).never();
+
+      // did NOT display "status posted" info message
+      verify(mockView.displayInfoMessage("Status posted!", anything())).never();
     }
   )
 })
