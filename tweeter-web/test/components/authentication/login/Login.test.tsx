@@ -13,6 +13,15 @@ describe("Login Component", () => {
     const { signInButton } = renderLoginAndGetElements("/test1");
     expect(signInButton).toBeDisabled();
   })
+
+  it("enables sign-in button if both alias & password fields have text", async () => {
+    const { user, signInButton, aliasField, passwordField } = renderLoginAndGetElements("/test2");
+
+    await user.type(aliasField, "@foo");
+    await user.type(passwordField, "bar");
+
+    expect(signInButton).toBeEnabled();
+  })
 })
 
 function renderLogin(originalUrl: string) {
