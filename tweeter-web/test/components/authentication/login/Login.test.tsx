@@ -5,6 +5,8 @@ import { userEvent } from "@testing-library/user-event"
 import "@testing-library/jest-dom"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { fab } from "@fortawesome/free-brands-svg-icons"
+import { instance, mock, verify } from "@typestrong/ts-mockito";
+import { LoginPresenter } from "../../../../src/presenter/authentication/LoginPresenter";
 
 library.add(fab);
 
@@ -32,20 +34,38 @@ describe("Login Component", () => {
     await user.clear(passwordField);
     expect(signInButton).toBeDisabled();
   })
+
+  it("calls presenter's login method, w/ correct params, when sign-in button is pressed", async () => {
+    const mockPresenter = mock<LoginPresenter>();
+    const mockPresenterInstance = instance(mockPresenter);
+    
+    const originalUrl = "/test4";
+    const { user, signInButton, aliasField, passwordField, alias, password } 
+      = await renderLoginAndFillFields(originalUrl, mockPresenterInstance);
+    
+    await user.click(signInButton);
+
+    verify(mockPresenter.login(alias, password)).once();
+  })
 })
 
-function renderLogin(originalUrl: string) {
+function renderLogin(originalUrl: string, presenter?: LoginPresenter) {
   return render(
     <MemoryRouter>
-      <Login originalUrl={originalUrl} />
+      { !!presenter ? (
+        <Login originalUrl={originalUrl} presenter={presenter} />
+        ) : (
+        <Login originalUrl={originalUrl} />
+        )}
+      
     </MemoryRouter>
   );
 }
 
-function renderLoginAndGetElements(originalUrl: string) {
+function renderLoginAndGetElements(originalUrl: string, presenter?: LoginPresenter) {
   const user = userEvent.setup(); // user; can interact w/ components.
 
-  renderLogin(originalUrl);
+  renderLogin(originalUrl, presenter);
 
   const signInButton = screen.getByRole("button", { name: /Sign in/i });
   const aliasField = screen.getByLabelText("alias");
@@ -54,11 +74,14 @@ function renderLoginAndGetElements(originalUrl: string) {
   return { user, signInButton, aliasField, passwordField };
 }
 
-async function renderLoginAndFillFields(originalUrl: string) {
-  const elems = renderLoginAndGetElements(originalUrl);
+async function renderLoginAndFillFields(originalUrl: string, presenter?: LoginPresenter) {
+  const elems = renderLoginAndGetElements(originalUrl, presenter);
 
-  await elems.user.type(elems.aliasField, "@foo");
-  await elems.user.type(elems.passwordField, "bar");
-  
-  return elems;
+  const alias = "@foo";
+  const password = "bar";
+
+  await elems.user.type(elems.aliasField, alias);
+  await elems.user.type(elems.passwordField, password);
+
+  return { ...elems, alias, password };
 }

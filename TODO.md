@@ -3,7 +3,7 @@
 ## Milestone 2C
 
 - [X] Install testing packages (Jest, ts-mockito, React Testing Library). ([Guide](https://github.com/BYU-CS-340/softwaredesign/blob/main/tweeter/milestone-2c/tweeter-project-testing-setup-tutorial.md))
-- [ ] **PRESENTER TESTS**
+- [X] **PRESENTER TESTS**
   - [X] **Follow [video](https://youtu.be/sZ2ezpJXXQo?t=320)** to create a test for **`AppNavbarPresenter`** to test the following functionalities of its **logout method**:
     - 1. Presenter tells view to display a **"logging out" message**.
     - 2. Presenter **calls logout** on user service w/ **correct auth token**.
@@ -15,7 +15,7 @@
     - [X] When posting of the status is successful, the presenter tells the view to clear the info message that was displayed previously, clear the post, and display a status posted message.
     - [X] When posting of the status is not successful, the presenter tells the view to clear the info message and display an error message but does not tell it to clear the post or display a status posted message.
 - [ ] **COMPONENT TESTS**
-  - [ ] **Follow [video](https://youtu.be/ZDRS5fqIemU)** to write a test for the **`Login`** component, which tests the following functionality:
+  - [X] **Follow [video](https://youtu.be/ZDRS5fqIemU)** to write a test for the **`Login`** component, which tests the following functionality:
     - 1. When first rendered, the sign-in button is disabled.
     - 2. The sign-in button is enabled when both the alias and password fields have text.
     - 3. The sign-in button is disabled if either the alias or password field is cleared.
