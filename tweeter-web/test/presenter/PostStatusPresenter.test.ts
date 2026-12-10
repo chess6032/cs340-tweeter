@@ -15,6 +15,7 @@ describe("PostStatusPresenter", () => {
   beforeEach(() => {
     mockView = mock<PostStatusView>();
     const mockViewInstance = instance(mockView);
+    when(mockView.displayInfoMessage(anything(), 0)).thenReturn('messageIdFoo');
 
     const presenterSpy = spy(new PostStatusPresenter(mockViewInstance));
     presenter = instance(presenterSpy);
@@ -43,12 +44,17 @@ describe("PostStatusPresenter", () => {
     async () => {
       await presenter.submitPost(dummyAuthToken, dummyUser, "test 3");
 
-      // view clears info message
+      // (no error message)
+      verify(mockView.displayErrorMessage(anything())).never();
 
+      // cleared info message
+      verify(mockView.deleteMessage("messageIdFoo")).once();
 
-      // view clears post
+      // cleared post
+      verify(mockView.setPost("")).once();
 
-      // displays status message
+      // displayed status message
+      verify(mockView.displayInfoMessage("Status posted!", anything())).once();
     }
   )
 
