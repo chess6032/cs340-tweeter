@@ -35,8 +35,27 @@ describe("PostStatus Component", () => {
     expect(clearButton).toBeEnabled();
   })
   
-  it("re-disables \"Post Status\" and \"Clear\" when text field is cleared", () => {
-    expect(true).toBe(true);
+  it("re-disables \"Post Status\" and \"Clear\" when text field is cleared", async () => {
+    const { user, statusField, postButton, clearButton } = await renderPostStatusAndFillField();
+    // TODO: should I double-check that the buttons are disabled here?
+    //       or should I expressly not do that, since test 1 covers that?
+    expect(postButton).toBeEnabled();
+    expect(clearButton).toBeEnabled();
+
+    // User clears field manually:
+    await user.clear(statusField);
+    expect(postButton).toBeDisabled();
+    expect(clearButton).toBeDisabled();
+    
+    // (Re-populate text field)
+    await user.type(statusField, "Imma click the button");
+    expect(postButton).toBeEnabled();
+    expect(clearButton).toBeEnabled();
+
+    // User clears field w/ button:
+    await user.click(clearButton);
+    expect(postButton).toBeDisabled();
+    expect(clearButton).toBeDisabled();
   })
   
   it("calls presenter's postStatus() method, w/ correct params, when \"Post Status\" button is pressed", () => {
